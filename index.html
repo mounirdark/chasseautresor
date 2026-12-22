@@ -4,427 +4,352 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Chasse au Trésor</title>
+<title>Chasse au Trésor · Londres</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Karla:wght@400;600&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-  :root { --fond:#F2E8D8; --texte:#4B3A2B; --doux:#7C6B58; --accent:#B65A22; --sur-accent:#FFFFFF; --carte:#FFFDF8; --carte-texte:#4B3A2B; --carte2:#E8DCC6; --case:#E4D7C0; --err:#B3261E; }
-  html[data-s="hiver"] { --fond:#E8EEF4; --texte:#2B3A4A; --doux:#5F7185; --accent:#3F6E96; --carte:#FFFFFF; --carte-texte:#2B3A4A; --carte2:#D7E3EE; --case:#D3DFEA; }
-  html[data-s="printemps"] { --fond:#FAEEEF; --texte:#4A3340; --doux:#7D6370; --accent:#C24F6E; --carte:#FFFFFF; --carte-texte:#4A3340; --carte2:#F1DCE1; --case:#EBD5DA; }
-  html[data-s="ete"] { --fond:#FBF1D4; --texte:#4A3B1A; --doux:#7A6A3E; --accent:#A86206; --carte:#FFFFFF; --carte-texte:#4A3B1A; --carte2:#F2E2B0; --case:#EEDDA6; }
+  :root { --nuit:#0F1A33; --nuit2:#1D2C52; --papier:#F4ECD8; --encre:#2B2418; --or:#E9B44C; --rouge:#C8202F; --doux:#B9C2D8; --err:#FFB4A8; }
   * { box-sizing: border-box; }
-  html { background: var(--fond); transition: background .6s; }
-  body { margin: 0; min-height: 100vh; color: var(--texte); font: 1.05rem/1.5 'Karla', system-ui, sans-serif; }
-  main { position: relative; z-index: 1; max-width: 30rem; margin: 0 auto; padding: 1.5rem 1.25rem 5rem; }
-  .pour { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(2.1rem, 9vw, 3rem); line-height: 1.05; margin: 0 0 .5rem; color: var(--accent); }
-  .niv { color: var(--doux); margin: 0 0 .4rem; font-size: .95rem; }
-  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.2; margin: 0 0 1.25rem; }
+  html { background: var(--nuit); }
+  body { margin: 0; min-height: 100vh; color: var(--papier); font: 1.05rem/1.55 'Karla', system-ui, sans-serif; background: linear-gradient(180deg, var(--nuit) 0%, var(--nuit2) 100%) fixed; }
+  main { position: relative; z-index: 1; max-width: 30rem; margin: 0 auto; padding: 1.5rem 1.25rem 8rem; }
+  .ville { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 150px; z-index: 0; pointer-events: none; opacity: .55; }
+  .mono { font-family: 'Special Elite', 'Courier New', monospace; }
+  .pour { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.05; margin: 0 0 .4rem; color: var(--or); }
+  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(1.6rem, 6.5vw, 2.2rem); line-height: 1.2; margin: 0 0 1.1rem; }
   p { margin: 0 0 1rem; }
-  button { padding: .85rem 1.5rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--sur-accent); font: inherit; font-weight: 600; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: default; }
-  button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  input { width: 100%; padding: .9rem 1rem; border: 2px solid var(--carte2); border-radius: 14px; background: var(--carte); color: var(--carte-texte); font: inherit; font-size: 1.2rem; letter-spacing: .12em; text-align: center; }
-  .row { display: flex; gap: .6rem; margin-top: .8rem; }
-  .row input { flex: 1; min-width: 0; }
   .note { color: var(--doux); font-size: .95rem; }
   .erreur { color: var(--err); min-height: 1.4rem; margin: .6rem 0 0; }
+  button { padding: .85rem 1.5rem; border: 0; border-radius: 999px; background: var(--or); color: var(--nuit); font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+  .ghost { background: transparent; color: var(--doux); border: 2px solid var(--doux); padding: .55rem 1.1rem; margin: 0 0 1.2rem; font-size: .95rem; }
+  input { width: 100%; padding: .9rem 1rem; border: 2px solid var(--doux); border-radius: 14px; background: var(--papier); color: var(--encre); font: inherit; font-size: 1.15rem; text-align: center; }
+  .row { display: flex; gap: .6rem; margin-top: .8rem; }
+  .row input { flex: 1; min-width: 0; }
 
-  /* Décors de saison */
-  #fond { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-  .p { position: absolute; top: -30px; display: block; opacity: .85; animation: tombe linear infinite; }
-  .feuille { border-radius: 0 100% 0 100%; } .petale { border-radius: 100% 0 100% 0; }
-  .neige { border-radius: 50%; box-shadow: 0 0 4px rgba(63, 110, 150, .55); opacity: .95; }
-  .bulle { border-radius: 50%; background: transparent !important; border: 2px solid rgba(214, 150, 20, .55); top: auto; bottom: -30px; animation-name: monte; }
-  @keyframes tombe { 0% { transform: translate(0, -5vh) rotate(0); } 50% { transform: translate(34px, 55vh) rotate(180deg); } 100% { transform: translate(-22px, 110vh) rotate(360deg); } }
-  @keyframes monte { 0% { transform: translate(0, 0); } 50% { transform: translate(22px, -55vh); } 100% { transform: translate(-12px, -110vh); } }
-  body::before { content: ""; position: fixed; top: -70px; right: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, #FFD34D 32%, rgba(255, 211, 77, 0) 70%); opacity: 0; transition: opacity .6s; pointer-events: none; z-index: 0; }
-  html[data-s="ete"] body::before { opacity: 1; }
-  body::after { position: fixed; left: 0; right: 0; bottom: .4rem; text-align: center; font-size: 1.7rem; letter-spacing: .5rem; pointer-events: none; z-index: 0; }
-  html[data-s="automne"] body::after { content: "🍁🍂🍁🍂🍁"; }
-  html[data-s="hiver"] body::after { content: "❄️⛄❄️⛄❄️"; }
-  html[data-s="printemps"] body::after { content: "🌷🌸🌼🌸🌷"; }
-  html[data-s="ete"] body::after { content: "🌻☀️🌻☀️🌻"; }
+  /* Dossier : la liste des 7 jours */
+  .jour { display: flex; justify-content: space-between; align-items: center; gap: .8rem; width: 100%; text-align: left; padding: .95rem 1.1rem; border-radius: 12px; background: var(--papier); color: var(--encre); margin: 0 0 .7rem; font: inherit; border: 0; cursor: pointer; }
+  .jour .n { font-family: 'Special Elite', monospace; font-size: .85rem; color: #7A6A4A; display: block; }
+  .jour .t { font-weight: 600; }
+  .jour .etat { font-family: 'Special Elite', monospace; font-size: .85rem; white-space: nowrap; }
+  .jour.ferme { background: rgba(244, 236, 216, .1); color: var(--doux); cursor: default; }
+  .jour.ferme .n { color: var(--doux); }
+  .jour.ok .etat { color: var(--rouge); }
+  .jour:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
 
-  /* Niveau 1 : coloriage par numéros */
-  .palette { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 0 0 1rem; }
-  .sw { display: flex; align-items: center; gap: .45rem; padding: .5rem .7rem; background: var(--carte2); color: var(--texte); border: 2px solid transparent; }
-  .sw i { width: 1.3rem; height: 1.3rem; border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2); }
-  .sw[aria-pressed="true"] { border-color: var(--texte); }
-  .grille { display: grid; gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none; margin: 0 auto 1rem; max-width: 26rem; }
-  .cel { aspect-ratio: 1; border-radius: 3px; background: var(--case); color: var(--doux); font-size: clamp(.45rem, 2.4vw, .7rem); display: flex; align-items: center; justify-content: center; }
-  .cel.faux { animation: sec .3s; }
-  @keyframes sec { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
-  .fini .cel.code { animation: pulse 1.6s ease-in-out infinite; }
-  @keyframes pulse { 50% { filter: brightness(1.5); } }
+  /* Énigme et poème */
+  .papier { background: var(--papier); color: var(--encre); padding: 1.3rem 1.5rem; border-radius: 10px; margin: 0 0 1.2rem; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+  .papier p { margin: 0 0 .7rem; }
+  .papier p:last-child { margin: 0; }
+  .poeme { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 1.1rem; line-height: 1.7; }
+  .poeme p { margin: 0; }
+  .tampon { display: inline-block; border: 3px solid var(--rouge); color: var(--rouge); transform: rotate(-6deg); padding: .1rem .7rem; font-family: 'Special Elite', monospace; letter-spacing: .15em; margin: 0 0 .9rem; }
+  .indice { color: var(--doux); font-style: italic; }
+  .papier .visuel { font-size: 2.1rem; text-align: center; letter-spacing: .25em; margin: .6rem 0 .9rem; }
+  .mys .def { margin: .9rem 0 .35rem; }
+  .rang { display: grid; gap: 3px; margin: 0 0 .4rem; }
+  .lettre { width: 100%; aspect-ratio: 1; font-size: clamp(.6rem, 3vw, .95rem); border: 2px solid var(--encre); border-radius: 4px; background: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Special Elite', monospace; text-transform: uppercase; }
+  .lettre.cle { background: var(--or); }
+  input.petit { font-size: 1rem; padding: .5rem; margin: 0 0 .2rem; max-width: 12rem; }
 
-  /* Attente */
-  .compte { font-family: 'Fraunces', Georgia, serif; font-size: 2.8rem; margin: .4rem 0 1rem; text-align: center; color: var(--accent); }
-
-  /* Tickets (poème, bon) */
-  .ticket { --r: 12px; background: var(--carte); color: var(--carte-texte); padding: 1.3rem 1.9rem 1.4rem; border-radius: 10px; margin-bottom: 1.2rem; box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
-    -webkit-mask: radial-gradient(circle var(--r) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
-            mask: radial-gradient(circle var(--r) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; }
-  .poeme { font-family: 'Fraunces', Georgia, serif; font-size: 1.1rem; line-height: 1.7; margin: 0; }
-  .poeme.indice .l { color: var(--accent); font-weight: 600; }
-  .ghost { background: transparent; color: var(--doux); border: 2px solid var(--accent); margin: 0 0 1.2rem; }
-
-  /* Niveau 3 : tu me connais ? */
-  .zones { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: .9rem 0 1.1rem; }
-  .zone { background: var(--carte2); border-radius: 14px; padding: .6rem; }
-  .depot { width: 100%; padding: .55rem .6rem; font-size: .9rem; background: transparent; color: var(--doux); border: 2px dashed var(--accent); margin-bottom: .5rem; }
-  .liste { display: flex; flex-direction: column; gap: .4rem; min-height: 2.4rem; }
-  .z0 .liste { flex-direction: row; flex-wrap: wrap; }
-  .jcarte { background: var(--carte); color: var(--carte-texte); border-radius: 10px; padding: .55rem .8rem; font-size: .95rem; text-align: left; box-shadow: 0 1px 4px rgba(0, 0, 0, .1); }
-  .jcarte.sel { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-  /* Niveau 4 */
-  .q { font-weight: 600; margin: 0 0 .4rem; }
-  .choix { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.2rem; }
-  .opt { background: var(--carte2); color: var(--texte); padding: .65rem 1.1rem; }
-  .opt[aria-pressed="true"] { background: var(--accent); color: var(--sur-accent); }
-  .bon .pre { letter-spacing: .2em; font-size: .8rem; color: var(--doux); margin: 0; }
-  .bon .gros { font-family: 'Fraunces', Georgia, serif; font-size: 1.9rem; line-height: 1.2; margin: .2rem 0 .9rem; }
-  .bon .ligne { margin: 0 0 .3rem; }
-  .bon .petit { color: var(--doux); font-size: .92rem; margin: .8rem 0 0; }
-  .bon .coupe { border-top: 2px dotted rgba(0, 0, 0, .25); padding-top: .8rem; margin-top: 1rem; }
-  @media (prefers-reduced-motion: reduce) { .fini .cel.code, .cel.faux, .p { animation: none; } html { transition: none; } }
+  /* Avion orange au décollage */
+  .ciel { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: linear-gradient(#7EC8F5 0%, #DDF0FB 70%, #8CBF6A 70%, #6FA553 100%); }
+  .vol { position: absolute; top: 14%; left: 0; right: 0; text-align: center; font-family: 'Fraunces', Georgia, serif; font-size: 1.5rem; color: #1D4E78; margin: 0; }
+  .avion { position: absolute; left: -150px; bottom: 30%; width: 140px; height: auto; animation: decolle 3.2s cubic-bezier(.55, 0, .85, .55) forwards; }
+  @keyframes decolle { 0% { transform: translate(0, 0) rotate(0); } 42% { transform: translate(48vw, 0) rotate(0); } 100% { transform: translate(135vw, -78vh) rotate(-24deg) scale(.7); } }
+  .nuage { position: absolute; background: #fff; border-radius: 50px; opacity: .9; animation: derive linear infinite; }
+  @keyframes derive { from { transform: translateX(0); } to { transform: translateX(-130vw); } }
+  @media (prefers-reduced-motion: reduce) { .avion, .nuage { animation: none; } }
 </style>
 </head>
 <body>
-<div id="fond" aria-hidden="true"></div>
-<main>
-  <p class="pour" id="pour"></p>
-  <p class="niv" id="niv"></p>
-  <h1 id="titre"></h1>
-  <div id="ecran"></div>
-</main>
+<svg class="ville" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g fill="#0A1226">
+    <rect x="0" y="122" width="400" height="28"/>
+    <rect x="30" y="40" width="26" height="110"/><polygon points="30,40 56,40 43,8"/><rect x="26" y="36" width="34" height="6"/>
+    <rect x="58" y="100" width="70" height="50"/><rect x="70" y="88" width="8" height="12"/><rect x="95" y="84" width="8" height="16"/><rect x="112" y="92" width="8" height="8"/>
+    <rect x="170" y="70" width="18" height="80"/><polygon points="170,70 188,70 179,52"/>
+    <rect x="226" y="70" width="18" height="80"/><polygon points="226,70 244,70 235,52"/>
+    <rect x="188" y="92" width="38" height="5"/>
+    <rect x="262" y="104" width="20" height="46"/><rect x="340" y="96" width="26" height="54"/><rect x="372" y="110" width="28" height="40"/>
+  </g>
+  <circle cx="43" cy="62" r="8" fill="#E9B44C"/>
+  <g fill="none" stroke="#E9B44C" stroke-width="1.4"><circle cx="310" cy="78" r="42"/><path d="M310 36V120M268 78H352M280 48L340 108M340 48L280 108M310 78L296 150M310 78L324 150"/></g>
+</svg>
+<main id="app"></main>
 
 <script>
   // ====== À PERSONNALISER ======
   const CONFIG = {
     prenom: 'Hind',
     signature: '— Mounir',
-    code: '1403',   // 4 chiffres, caché dans le dessin
-    intro1: 'Colorie le dessin pour voir apparaître le code secret.',
-    attente1: { titre: 'Bon code ♥', texte: 'Reviens dans 12h pour la prochaine épreuve.', note: 'La prochaine épreuve s’ouvre toute seule : reviens sur cette page à ce moment-là.' },
-    attente: { titre: 'À tout à l’heure ♥', texte: 'Je reviens dans 12 heures.', note: 'Le prochain niveau s’ouvre tout seul : reviens sur cette page à ce moment-là.' },
-    attente3: { titre: 'Encore un peu de patience ♥', texte: '12 heures avant d’obtenir ta récompense.', note: 'Ta récompense apparaît toute seule : reviens sur cette page à ce moment-là.' },
-    intro2: 'Lis bien ce que j’ai écrit pour toi. Il cache un mot, et ce mot ouvre la suite.',
-    // Le mot-clé est formé par la première lettre de chaque ligne (ici : MARIAGE, donc 7 lignes)
-    poeme: [
-      'Main dans la main, nous découvrirons le monde,',
-      'Apprendre à t’écouter, même quand les mots nous manquent,',
-      'Respecter nos points communs et nos différences sans chercher à tout changer,',
-      'Imaginer un avenir commun que l’on prendra le temps de construire et partager,',
-      'Accepter les joies qui nous surprennent et les épreuves qui nous rapprochent,',
-      'Garder, même dans les moments difficile, cette douceur qui nous est cher,',
-      'Et avancer chaque jour avec l’envie de construire quelque chose de sincère.'
+    titre: 'L’affaire du cœur disparu',
+    accueil: [
+      'Chère inspectrice Hind,',
+      'Mon cœur, quelqu’un a perdu le sien quelque part à Londres. Chaque jour, du 25 au 31 décembre, il laisse un indice derrière lui.',
+      'Résous chaque énigme : tu y trouveras tout ce que j’ai envie de te dire d’ici là. Je t’aime.'
     ],
-    intro3: 'Est-ce que tu me connais bien ? Touche une carte, puis la colonne où elle va.',
-    colonnes: ['Ce que j’aime', 'Ce que je n’aime pas'],
-    // Exemples à remplacer par tes vraies cartes (aime: true = ce que tu aimes)
-    cartes: [
-      { t: 'Les crêpes', aime: true }, { t: 'Les balades au bord de l’eau', aime: true },
-      { t: 'Les films d’action', aime: true }, { t: 'Les jeux de société', aime: true },
-      { t: 'Les sièges en cuir', aime: false }, { t: 'Les pieds sur le tableau de bord', aime: false },
-      { t: 'Les voyages', aime: true }, { t: 'Le chocolat noir', aime: true },
-      { t: 'Le jus de pomme', aime: true },
-      { t: 'Les papillons', aime: false }, { t: 'Le café froid', aime: false },
-      { t: 'Les chaussettes mouillées', aime: false }, { t: 'Les tresses', aime: true },
-      { t: 'Messi', aime: false }, { t: 'La pluie', aime: true },
-      { t: 'B47', aime: true }, { t: 'Les gens qui éteignent pas le réveil', aime: false },
-      { t: 'Les crevettes', aime: false }, { t: 'Attendre en retard', aime: false }
+    bouton: 'Lancer la chasse au trésor',
+    premier: [2026, 11, 25],   // année, mois (0 = janvier, 11 = décembre), jour du premier indice
+    heureOuverture: 0,         // chaque dossier s’ouvre à minuit (heure de Hind)
+    outils: true,              // mets false juste avant d’envoyer le lien : ça désactive #test, #fin et #reset
+    // Après un dossier résolu (sauf le dernier) : le message qui lui dit de te répondre et que tu reviens demain
+    apres: ['Envoie-moi un message pour me dire que tu l’as résolu, mon cœur.', 'Je reviens demain avec un nouvel indice.'],
+    apresFin: ['Envoie-moi un message : l’enquête est terminée, mais pas nous.'],
+    // Un dossier par jour. « reponses » : toutes les réponses acceptées (sans tenir compte des accents, majuscules, espaces).
+    // « visuel » : une ligne en gros (rébus, message codé). « mystere » : un mot mystère façon mots fléchés.
+    jours: [
+      {
+        solution: 'Mind the gap',
+        enigme: ['Chère inspectrice Hind,', 'Mon cœur, voici un rébus, en anglais, pour une Londonienne d’un jour. Ces deux images, lues à voix haute, forment la phrase que tu entendrais dans le métro, à chaque arrêt.', 'Quelle est cette phrase ?'],
+        visuel: '🧠  🕳️',
+        reponses: ['mind the gap', 'mind gap'],
+        indice: 'Elle est écrite sur le quai, juste au bord.',
+        poeme: ['Entre toi et moi, il n’y a qu’un petit écart', 'que je surveille à chaque arrêt, comme le disent les quais.', 'Je t’aime, mon cœur, et dans quelques jours', 'il n’y aura plus rien à surveiller.']
+      },
+      {
+        solution: 'Oyster',
+        enigme: ['Mon cœur, je suis un mollusque, et pourtant je prends le métro tous les jours sans jamais descendre au mauvais arrêt.', 'On me pose sur un lecteur jaune pour franchir les portillons, et je suis aussi bleue que la mer.', 'Qui suis-je ?'],
+        reponses: ['oyster', 'oyster card', 'carte oyster', 'huitre', 'une huitre'],
+        indice: 'Mon nom anglais est celui d’un coquillage.',
+        poeme: ['Je ne sais pas voyager sans toi,', 'même avec la carte bleue du métro.', 'Chaque trajet me ramène à la même idée :', 'je t’aime, et c’est toi, ma destination.']
+      },
+      {
+        solution: 'Underground',
+        enigme: ['Jules César écrivait en secret : il décalait chaque lettre de l’alphabet d’autant de rangs que son prénom compte de lettres.', 'Voici un mot que je n’ai pas osé écrire en clair. C’est le nom officiel du plus vieux métro du monde, celui que j’emprunte tous les jours ici.'],
+        visuel: 'ZSIJWLWTZSI',
+        reponses: ['underground', 'the underground'],
+        indice: 'Le prénom César a 5 lettres : recule chaque lettre de 5 rangs dans l’alphabet.',
+        poeme: ['Sous la ville, des tunnels et des lumières,', 'des gens qui courent, et moi qui pense à toi.', 'Je t’aime, c’est tout ce que je murmure', 'à la station où tu n’es pas.']
+      },
+      {
+        solution: 'Nomade',
+        enigme: ['Mon cœur, voici un mot mystère : trouve les six mots, puis lis la colonne dorée de haut en bas.', 'Elle te donnera le mot qui décrit le mieux ces vacances loin de chez nous.'],
+        mystere: { mots: [
+          { def: 'La ville où je suis, en français.', mot: 'LONDRES', pos: 2 },
+          { def: 'Elle montre toujours le nord, aux explorateurs comme aux amoureux perdus.', mot: 'BOUSSOLE', pos: 1 },
+          { def: 'Le British en est un, et il est gratuit.', mot: 'MUSÉE', pos: 0 },
+          { def: 'Il est orange, il décolle, et il m’a emmené loin de toi.', mot: 'AVION', pos: 0 },
+          { def: 'Le contraire de l’arrivée.', mot: 'DÉPART', pos: 0 },
+          { def: 'Un arrêt pendant un long voyage.', mot: 'ESCALE', pos: 0 }
+        ] },
+        reponses: ['nomade'],
+        indice: 'La colonne dorée contient une lettre de chaque mot.',
+        poeme: ['Nomade, c’est celui qui voyage', 'sans jamais savoir où il va dormir,', 'mais qui sait très bien où est son cœur :', 'je t’aime, et il est avec toi.']
+      },
+      {
+        solution: 'Itinéraire',
+        enigme: ['Mon cœur, avant de partir, j’ai préparé quelque chose. Il fallait tout prévoir : les lieux, les horaires, les trajets.', 'Remets ces lettres dans l’ordre : elles forment ce que j’ai tracé sur une carte avant le départ.'],
+        visuel: 'R N T E I I E A I R',
+        reponses: ['itineraire', 'l itineraire', 'un itineraire'],
+        indice: 'On le trace sur une carte, du point de départ jusqu’à l’arrivée.',
+        poeme: ['Tous les chemins mènent à toi,', 'même ceux que je n’ai pas prévus.', 'Je t’aime, et quel que soit l’itinéraire,', 'c’est toi, l’arrivée.']
+      },
+      {
+        solution: 'Rendez-vous',
+        enigme: ['Mon cœur, une dernière devinette avant le dossier final.', 'On me donne, mais je ne coûte rien. On me fixe, mais je ne suis pas cassé. On peut me rater, on peut me remettre à plus tard, mais je suis ce que j’attends le plus dans les jours qui viennent.', 'Qui suis-je ?'],
+        reponses: ['rendez vous', 'un rendez vous', 'le rendez vous', 'rdv'],
+        indice: 'Il se donne à deux, à une heure précise.',
+        poeme: ['Un rendez-vous, c’est une heure, un lieu,', 'et deux personnes qui ont hâte.', 'Le nôtre est dans quelques jours,', 'et je t’aime déjà à chaque minute d’avance.']
+      },
+      {
+        solution: 'Mounir',
+        recap: true,
+        enigme: ['Dernière pièce du dossier, inspectrice Hind.', 'Un cœur a disparu à Londres. Il n’a pas été volé : il a été emporté par quelqu’un qui pense à toi tous les jours.', 'Pour trouver son nom, prends la première lettre de chacune des six réponses que tu as trouvées, dans l’ordre des jours.', 'Qui est le coupable ?'],
+        reponses: ['mounir'],
+        indice: 'Le premier jour, la réponse était « Mind the gap » : commence par le M.',
+        poeme: ['Affaire résolue : le coupable, c’est moi.', 'J’ai laissé mon cœur quelque part près de toi,', 'et je rentre le récupérer, mon amour,', 'avec toutes les choses que je n’ai pas dites.']
+      }
     ],
-    intro4: 'Dernier niveau : c’est toi qui composes ton date.',
-    date: [
-      { q: 'L’ambiance', o: ['Cocooning', 'Découverte', 'Surprise'] },
-      { q: 'Le moment', o: ['Une journée', 'Une soirée', 'Un week-end'] },
-      { q: 'Je m’occupe', o: ['Du repas', 'De l’activité', 'De tout'] },
-      { q: 'Le lieu', o: ['À la maison', 'Extérieur', 'Une autre ville'] }
-    ],
-    outils: true,   // mets false juste avant d’envoyer le lien : ça désactive #n2, #test, #reset, etc.
-    messageFinal: 'Bon valable une fois, quand tu veux. Montre-le-moi, et on organise ça ensemble.'
+    finale: {
+      titre: 'Affaire classée ♥',
+      texte: ['Bravo, inspectrice Hind : tu as résolu les sept énigmes.', 'Mon cœur n’a jamais été perdu : il t’attend.'],
+      recompense: 'Bon pour une soirée de retrouvailles, au programme de ton choix.'
+    },
+    ratees: [
+      'Hmm, ce n’est pas ça, inspectrice.',
+      'Même Sherlock se trompe parfois. Réessaie.',
+      'Relis l’énigme : tout est dans les détails.',
+      'Élémentaire, ma chère Hind… mais pas tout à fait.'
+    ]
   };
-  let ATTENTE = 12 * 3600 * 1000;
   // ========================
 
-  const GLYPH = { 0:'111101101101111', 1:'010110010010111', 2:'111001111100111', 3:'111001111001111', 4:'101101111001001',
-                  5:'111100111001111', 6:'111100111101111', 7:'111001001001001', 8:'111101111101111', 9:'111101111001111' };
-  const KEY = 'chasse-hind-v1';
-  const defaut = () => ({ step: 0, cells: [], t1: 0, t2: 0, t3: 0, pos: [], ordre: [], choix: {}, bon: 0 });
+  const KEY = 'chasse-londres-v1';
+  const defaut = () => ({ lance: 0, ok: {}, m: {} });
   const lire = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
   const ecrire = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   let S = Object.assign(defaut(), lire() || {});
-  let iv = null;
-  const $ = (id) => document.getElementById(id);
-  const ecran = $('ecran');
+  let vue = null, iv = null, ignorerDates = false, nbRatees = 0, liste = false;
+  const app = document.getElementById('app');
   const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
-  const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const NB = CONFIG.jours.length;
+  const ouverture = (i) => new Date(CONFIG.premier[0], CONFIG.premier[1], CONFIG.premier[2] + i, CONFIG.heureOuverture, 0, 0);
+  const ouvert = (i) => ignorerDates || Date.now() >= ouverture(i).getTime();
+  const jourFr = (d) => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const heureFr = (d) => d.getHours() + ' h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : '');
   const fmt = (ms) => { const s = Math.ceil(ms / 1000); return [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map((x) => String(x).padStart(2, '0')).join(':'); };
-  // Une saison par niveau : 1 automne, 2 hiver, 3 printemps, 4 été (les attentes gardent la saison du niveau terminé)
-  const SAISON = { 0: 'automne', 1: 'automne', 2: 'automne', 3: 'hiver', 4: 'hiver', 5: 'printemps', 6: 'ete', 7: 'ete', 8: 'ete' };
-  const THEMES = {
-    automne:   { n: 16, cls: 'feuille', cols: ['#C8642B', '#D98B2B', '#A63D2A', '#E0A92F', '#8F4A22'] },
-    hiver:     { n: 28, cls: 'neige',   cols: ['#FFFFFF'] },
-    printemps: { n: 18, cls: 'petale',  cols: ['#F4B6C6', '#F9D0DA', '#EFA0B5'] },
-    ete:       { n: 14, cls: 'bulle',   cols: ['#F2C14E'] }
-  };
-  function particules(saison) {
-    const f = $('fond'); f.replaceChildren();
-    const t = THEMES[saison];
-    if (!t || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    for (let i = 0; i < t.n; i++) {
-      const p = h('i', 'p ' + t.cls), sz = 8 + Math.random() * (t.cls === 'neige' ? 8 : 16);
-      p.style.cssText = 'left:' + Math.random() * 100 + '%;width:' + sz + 'px;height:' + sz + 'px;background:' + t.cols[i % t.cols.length] +
-        ';animation-duration:' + (8 + Math.random() * 10) + 's;animation-delay:-' + Math.random() * 14 + 's';
-      f.append(p);
+  const tousOk = () => CONFIG.jours.every((_, i) => S.ok[i]);
+  const entete = () => app.append(h('p', 'pour', CONFIG.prenom + ' ❤️'));
+
+  // ---------- L'avion orange ----------
+  const AVION = '<p class="vol">Direction Londres…</p>' +
+    '<i class="nuage" style="top:22%;left:100%;width:110px;height:34px;animation-duration:9s"></i>' +
+    '<i class="nuage" style="top:38%;left:100%;width:150px;height:42px;animation-duration:13s;animation-delay:-4s"></i>' +
+    '<i class="nuage" style="top:50%;left:100%;width:90px;height:28px;animation-duration:8s;animation-delay:-2s"></i>' +
+    '<svg class="avion" viewBox="0 0 120 52" aria-hidden="true">' +
+    '<path d="M8 25L2 6H16L26 22Z" fill="#E55A00"/>' +
+    '<path d="M5 28Q10 20 30 20H95Q115 22 118 28Q115 34 95 34H30Q10 34 5 28Z" fill="#FF6600"/>' +
+    '<path d="M48 21H72L58 3H46Z" fill="#E55A00"/><path d="M48 33H74L60 49H46Z" fill="#E55A00"/>' +
+    '<path d="M98 22Q112 24 115 28H98Z" fill="#fff" opacity=".85"/>' +
+    '<g fill="#fff" opacity=".9"><circle cx="30" cy="27" r="2.2"/><circle cx="40" cy="27" r="2.2"/><circle cx="50" cy="27" r="2.2"/><circle cx="60" cy="27" r="2.2"/><circle cx="70" cy="27" r="2.2"/><circle cx="80" cy="27" r="2.2"/></g></svg>';
+  function decoller(suite) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { suite(); return; }
+    const o = h('div', 'ciel'); o.innerHTML = AVION; document.body.append(o);
+    setTimeout(() => { o.remove(); suite(); }, 3400);
+  }
+
+  // ---------- Accueil ----------
+  function ecranAccueil() {
+    entete();
+    app.append(h('h1', null, CONFIG.titre));
+    CONFIG.accueil.forEach((l) => app.append(h('p', null, l)));
+    app.append(h('p', 'note', CONFIG.signature));
+    const b = h('button', null, CONFIG.bouton); b.type = 'button';
+    b.onclick = () => decoller(() => { S.lance = 1; ecrire(); render(); });
+    app.append(b);
+  }
+
+  // ---------- Le dossier : les 7 jours ----------
+  function ecranDossier() {
+    entete();
+    app.append(h('h1', null, CONFIG.titre));
+    const nbOk = CONFIG.jours.filter((_, i) => S.ok[i]).length;
+    app.append(h('p', 'note', nbOk + ' énigme' + (nbOk > 1 ? 's' : '') + ' résolue' + (nbOk > 1 ? 's' : '') + ' sur ' + NB));
+    if (tousOk()) {
+      const f = h('div', 'papier'), c = CONFIG.finale;
+      f.append(h('p', 'tampon', 'AFFAIRE CLASSÉE'), h('h1', null, c.titre));
+      c.texte.forEach((l) => f.append(h('p', null, l)));
+      f.append(h('p', 'poeme', c.recompense), h('p', 'note', CONFIG.signature));
+      app.append(f);
+    }
+    let prochain = -1;
+    CONFIG.jours.forEach((j, i) => {
+      const ok = !!S.ok[i], o = ouvert(i);
+      if (!o && prochain < 0) prochain = i;
+      const b = h('button', 'jour' + (o ? '' : ' ferme') + (ok ? ' ok' : '')); b.type = 'button'; b.disabled = !o;
+      const g = h('span'), n = h('span', 'n', 'DOSSIER N°' + (i + 1)), t = h('span', 't', o ? jourFr(ouverture(i)) : 'S’ouvre le ' + jourFr(ouverture(i)) + ' à ' + heureFr(ouverture(i)));
+      g.append(n, t);
+      b.append(g, h('span', 'etat', ok ? 'RÉSOLU ✓' : o ? 'À RÉSOUDRE' : '🔒'));
+      b.onclick = () => { vue = i; render(); };
+      app.append(b);
+    });
+    if (prochain >= 0) {
+      const c = h('p', 'note'); c.style.marginTop = '1rem'; app.append(c);
+      const tick = () => { const r = ouverture(prochain) - Date.now(); if (r <= 0) { render(); return; } c.textContent = 'Prochain indice dans ' + fmt(r); };
+      iv = setInterval(tick, 1000); tick();
     }
   }
-  const titre = (niv, t) => { $('niv').textContent = niv; $('niv').hidden = !niv; $('titre').textContent = t; };
 
-  // Un champ + un bouton pour valider
-  function saisie(placeholder, mode, verifier, messageErreur) {
-    const row = h('div', 'row'), inp = h('input'), b = h('button', null, 'Valider'), err = h('p', 'erreur');
-    inp.placeholder = placeholder; inp.autocomplete = 'off'; inp.setAttribute('aria-label', placeholder);
-    if (mode) inp.inputMode = mode;
-    b.type = 'button';
-    const go = () => { if (verifier(inp.value)) return; err.textContent = messageErreur; };
-    b.onclick = go; inp.onkeydown = (e) => { if (e.key === 'Enter') go(); };
-    row.append(inp, b);
-    return [row, err];
-  }
-
-  // ---------- Écran d'accueil ----------
-  function ecranAccueil() {
-    titre('', 'Bienvenue dans cette petite chasse au trésor, ' + CONFIG.prenom + ' ! ❤️');
-    const carte = h('div', 'ticket');
-    [
-      'Je t’ai préparé quelques énigmes, des petits défis et des surprises à découvrir au fil de ton aventure.',
-      'Prends ton temps, amuse-toi et surtout, ne baisse pas les bras ! Une jolie récompense t’attend au bout du chemin… 🎁',
-      'J’espère que cette petite attention te fera sourire et que tu prendras autant de plaisir à la découvrir que j’en ai pris à l’imaginer.',
-      'Prête à relever le défi ? ❤️'
-    ].forEach((phrase) => carte.append(h('p', null, phrase)));
-    const commencer = h('button', null, 'Commencer l’aventure ❤️');
-    commencer.type = 'button';
-    commencer.onclick = () => { S.step = 1; ecrire(); render(); };
-    ecran.append(carte, commencer);
-  }
-
-  // ---------- Niveau 1 : le gâteau à colorier ----------
-  // Chaque chiffre de IMAGE est un numéro de couleur (voir COULEURS). Le code (4 chiffres) s'écrit en « pépites »
-  // légèrement plus claires dans la bande du gâteau, au milieu d'autres pépites qui ne servent à rien.
-  const IMAGE = [
-    '1111111111111111111',
-    '1116161111111111111',
-    '1166666111111881111',
-    '1166666111118111111',
-    '1116661111166111111',
-    '1111611111166111111',
-    '1122222422222222211',
-    '1222422224222222221',
-    '1222222222222422221',
-    '1322332233233223231',
-    '1332333234333323331',
-    '1333333333333333331',
-    '1333333333333333331',
-    '1333333333333333331',
-    '1333333333333333331',
-    '1333333333333333331',
-    '1333334333333334331',
-    '1333333333333433331',
-    '1555555555555555551',
-    '1555555555555555551',
-    '1333333333333333431',
-    '1333433333334333331',
-    '1333333343333334331',
-    '1343333333333333331',
-    '7777777777777777777',
-    '1177777777777777711',
-    '1111111111111111111'
-  ];
-  const COULEURS = ['#F6D6D9', '#3B1E12', '#7A4528', '#8A5030', '#F7ECDC', '#D9627A', '#BFC7D1', '#5B8F4E'];
-  const CODE_RANG = 11, CODE_COL = 2;
-  function ecran1() {
-    titre('Niveau 1', 'Un gâteau à colorier');
-    const IMG = IMAGE.map((r) => r.split('').map(Number)), COLS = IMG[0].length, codeIdx = [];
-    CONFIG.code.split('').forEach((d, k) => {
-      for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) {
-        const on = GLYPH[d][y * 3 + x] === '1', c = CODE_COL + k * 4 + x;
-        IMG[CODE_RANG + y][c] = on ? 4 : 3;
-        if (on) codeIdx.push((CODE_RANG + y) * COLS + c);
+  // ---------- Mot mystère (façon mots fléchés) ----------
+  function grilleMystere(i, j) {
+    const mots = j.mystere.mots, fait = (S.m[i] = S.m[i] || {});
+    const maxPos = Math.max(...mots.map((w) => w.pos));
+    const W = Math.max(...mots.map((w) => maxPos - w.pos + w.mot.length));
+    const box = h('div', 'mys');
+    mots.forEach((w, k) => {
+      box.append(h('p', 'def', (k + 1) + '. ' + w.def));
+      const ligne = h('div', 'rang'); ligne.style.gridTemplateColumns = 'repeat(' + W + ', minmax(0, 1.9rem))';
+      for (let c = 0; c < w.mot.length; c++) {
+        const cel = h('span', 'lettre' + (c === w.pos ? ' cle' : ''), fait[k] ? w.mot[c] : '');
+        cel.style.gridColumn = String(maxPos - w.pos + c + 1);
+        ligne.append(cel);
+      }
+      box.append(ligne);
+      if (!fait[k]) {
+        const inp = h('input', 'petit'); inp.maxLength = w.mot.length; inp.placeholder = w.mot.length + ' lettres'; inp.autocomplete = 'off';
+        inp.setAttribute('aria-label', 'Mot ' + (k + 1));
+        inp.oninput = () => { if (norm(inp.value) === norm(w.mot)) { fait[k] = 1; ecrire(); render(); } };
+        box.append(inp);
       }
     });
-    const L = IMG.flat();
-    if (S.cells.length !== L.length) S.cells = L.map(() => 0);
-    let coul = 1, drag = false, codeVu = false;
-
-    const pal = h('div', 'palette');
-    COULEURS.forEach((col, i) => {
-      const n = i + 1, b = h('button', 'sw'); b.type = 'button'; b.setAttribute('aria-pressed', n === 1);
-      b.setAttribute('aria-label', 'Couleur ' + n);
-      b.innerHTML = '<i style="background:' + col + '"></i>' + n;
-      b.onclick = () => { coul = n; [...pal.children].forEach((x, j) => x.setAttribute('aria-pressed', j + 1 === n)); };
-      pal.append(b);
-    });
-    const g = h('div', 'grille'); g.style.gridTemplateColumns = 'repeat(' + COLS + ', 1fr)';
-    const els = L.map((v, i) => {
-      const d = h('div', 'cel', S.cells[i] ? '' : String(v)); d.dataset.i = i;
-      if (S.cells[i]) d.style.background = COULEURS[v - 1];
-      g.append(d); return d;
-    });
-    const compteur = h('p', 'note'), fin = h('div');
-
-    const msgFin = h('p'); msgFin.hidden = true;
-    const [row, err] = saisie('Le code secret', 'numeric', (v) => {
-      if (v.trim() !== CONFIG.code) return false;
-      S.step = 2; S.t1 = Date.now(); ecrire(); render(); return true;
-    }, 'Ce n’est pas le bon code. Regarde bien le dessin.');
-    fin.append(msgFin, row, err);
-
-    function maj() {
-      const n = S.cells.filter(Boolean).length;
-      compteur.textContent = n + ' / ' + L.length + ' cases';
-      if (n < L.length || codeVu) return;
-      codeVu = true; g.classList.add('fini'); pal.hidden = true;
-      codeIdx.forEach((i) => els[i].classList.add('code'));
-      msgFin.textContent = 'Le dessin est terminé. Un code est caché dedans : regarde ce qui brille, puis entre-le ici.';
-      msgFin.hidden = false;
-    }
-    function peindre(i, premier) {
-      if (S.cells[i]) return;
-      if (L[i] === coul) { S.cells[i] = 1; els[i].className = 'cel'; els[i].style.background = COULEURS[coul - 1]; els[i].textContent = ''; ecrire(); maj(); }
-      else if (premier) { els[i].classList.add('faux'); setTimeout(() => els[i].classList.remove('faux'), 300); }
-    }
-    const toucher = (e, premier) => { const t = document.elementFromPoint(e.clientX, e.clientY); if (t && t.dataset && t.dataset.i !== undefined) peindre(+t.dataset.i, premier); };
-    g.addEventListener('pointerdown', (e) => { drag = true; toucher(e, true); });
-    g.addEventListener('pointermove', (e) => { if (drag) toucher(e, false); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => g.addEventListener(t, () => { drag = false; }));
-
-    ecran.append(h('p', null, CONFIG.intro1), pal, g, compteur, fin);
-    maj();
+    return box;
   }
 
-  // ---------- Attente de 12 heures ----------
-  function ecranAttente(t, termine, cfg) {
-    cfg = cfg || CONFIG.attente;
-    titre(termine, cfg.titre);
-    const c = h('p', 'compte');
-    ecran.append(h('p', null, cfg.texte), c, h('p', 'note', cfg.note));
-    const tick = () => {
-      const reste = t + ATTENTE - Date.now();
-      if (reste <= 0) { clearInterval(iv); S.step++; ecrire(); render(); return; }
-      c.textContent = fmt(reste);
-    };
-    iv = setInterval(tick, 1000); tick();
-  }
-
-  // ---------- Niveau 2 : le poème ----------
-  function ecran2() {
-    titre('Niveau 2', 'Un petit poème');
-    const t = h('div', 'ticket'), p = h('p', 'poeme');
-    CONFIG.poeme.forEach((l) => { l = l.trim(); const s = h('span'); s.append(h('span', 'l', l.charAt(0)), document.createTextNode(l.slice(1))); p.append(s, h('br')); });
-    t.append(p);
+  // ---------- Un dossier : l'énigme, puis le poème ----------
+  function ecranJour(i) {
+    const j = CONFIG.jours[i], ok = !!S.ok[i];
+    entete();
+    const retour = h('button', 'ghost', '← Retour au dossier'); retour.type = 'button';
+    retour.onclick = () => { vue = null; render(); };
+    app.append(retour, h('p', 'note mono', 'DOSSIER N°' + (i + 1) + ' · ' + jourFr(ouverture(i))));
+    if (ok) app.append(h('p', 'tampon', 'RÉSOLU'));
+    const e = h('div', 'papier mono');
+    j.enigme.forEach((l) => e.append(h('p', null, l)));
+    if (j.visuel) e.append(h('p', 'visuel', j.visuel));
+    if (j.mystere) e.append(grilleMystere(i, j));
+    if (j.recap) {
+      const r = h('div'); r.style.margin = '.6rem 0 .9rem';
+      CONFIG.jours.slice(0, i).forEach((jj, k) => r.append(h('p', null, 'Jour ' + (k + 1) + ' : ' + (S.ok[k] ? jj.solution : '?'))));
+      e.append(r);
+    }
+    app.append(e);
+    if (ok) {
+      app.append(h('p', 'note', 'Bravo, inspectrice. La réponse était : ' + (j.solution || j.reponses[0]) + '. Voici ce que cache ce dossier :'));
+      const p = h('div', 'papier poeme');
+      j.poeme.forEach((l) => p.append(h('p', null, l)));
+      p.append(h('p', 'note', CONFIG.signature));
+      app.append(p);
+      (i < NB - 1 ? CONFIG.apres : CONFIG.apresFin).forEach((l) => app.append(h('p', null, l)));
+      return;
+    }
     const ind = h('button', 'ghost', 'Un indice ?'); ind.type = 'button';
-    ind.onclick = () => { p.classList.add('indice'); ind.hidden = true; };
-    const mot = norm(CONFIG.poeme.map((l) => l.trim().charAt(0)).join(''));
-    const [row, err] = saisie('Le mot caché', null, (v) => {
-      if (norm(v) !== mot) return false;
-      S.step = 4; S.t2 = Date.now(); ecrire(); render(); return true;
-    }, 'Ce n’est pas encore ça. Relis bien chaque ligne.');
-    ecran.append(h('p', null, CONFIG.intro2), t, ind, row, err);
-  }
-
-  // ---------- Niveau 3 : tu me connais bien ? ----------
-  function ecranJeu() {
-    titre('Niveau 3', 'Tu me connais bien ?');
-    const N = CONFIG.cartes.length;
-    if (S.pos.length !== N) { S.pos = CONFIG.cartes.map(() => 0); S.ordre = CONFIG.cartes.map((_, i) => i).sort(() => Math.random() - .5); ecrire(); }
-    let sel = null;
-    const msg = h('p', 'erreur'), val = h('button', null, 'Valider'); val.type = 'button';
-    const zones = [{ pos: 0, t: 'Cartes à classer' }, { pos: 1, t: CONFIG.colonnes[0] }, { pos: 2, t: CONFIG.colonnes[1] }];
-    const hold = zones.map((z) => {
-      const box = h('div', 'zone z' + z.pos), dep = h('button', 'depot', z.t), liste = h('div', 'liste');
-      dep.type = 'button';
-      dep.onclick = () => { if (sel === null) return; S.pos[sel] = z.pos; sel = null; ecrire(); dessiner(); };
-      box.append(dep, liste);
-      return { box, liste };
-    });
-    function dessiner() {
-      hold.forEach((z) => z.liste.replaceChildren());
-      S.ordre.forEach((i) => {
-        const b = h('button', 'jcarte' + (sel === i ? ' sel' : ''), CONFIG.cartes[i].t); b.type = 'button';
-        b.onclick = () => { sel = sel === i ? null : i; dessiner(); };
-        hold[S.pos[i]].liste.append(b);
-      });
-      val.disabled = S.pos.some((p) => p === 0);
-      msg.textContent = '';
-    }
-    val.onclick = () => {
-      const bonnes = CONFIG.cartes.filter((c, i) => S.pos[i] === (c.aime ? 1 : 2)).length;
-      if (bonnes === N) { S.step = 6; ecrire(); render(); return; }
-      msg.textContent = 'Pas encore : ' + bonnes + ' sur ' + N + ' bien placées. Tu peux déplacer les autres.';
+    const texteInd = h('p', 'indice'); texteInd.hidden = true; texteInd.textContent = j.indice;
+    ind.onclick = () => { texteInd.hidden = false; ind.hidden = true; };
+    const row = h('div', 'row'), inp = h('input'), b = h('button', null, 'Valider'), err = h('p', 'erreur');
+    inp.placeholder = 'Ta réponse'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Ta réponse'); b.type = 'button';
+    const go = () => {
+      if (j.reponses.map(norm).includes(norm(inp.value))) { S.ok[i] = 1; ecrire(); render(); return; }
+      err.textContent = CONFIG.ratees[nbRatees++ % CONFIG.ratees.length];
     };
-    const grille = h('div', 'zones'); grille.append(hold[1].box, hold[2].box);
-    ecran.append(h('p', null, CONFIG.intro3), hold[0].box, grille, val, msg);
-    dessiner();
+    b.onclick = go; inp.onkeydown = (ev) => { if (ev.key === 'Enter') go(); };
+    row.append(inp, b);
+    app.append(ind, texteInd, row, err);
   }
 
-  // ---------- Niveau 4 : elle compose son date ----------
-  function ecran4() {
-    titre('Niveau 4', 'Compose ton date');
-    ecran.append(h('p', null, CONFIG.intro4));
-    const go = h('button', null, 'Obtenir mon bon'); go.type = 'button';
-    const maj = () => { go.disabled = CONFIG.date.some((_, i) => !S.choix[i]); };
-    CONFIG.date.forEach((gr, i) => {
-      const box = h('div', 'choix');
-      gr.o.forEach((o) => {
-        const b = h('button', 'opt', o); b.type = 'button'; b.setAttribute('aria-pressed', S.choix[i] === o);
-        b.onclick = () => { S.choix[i] = o; ecrire(); [...box.children].forEach((x) => x.setAttribute('aria-pressed', x === b)); maj(); };
-        box.append(b);
-      });
-      ecran.append(h('p', 'q', gr.q), box);
+  // ---------- Relecture (pour toi) : toutes les énigmes, réponses et poèmes sur une page ----------
+  function ecranListe() {
+    app.append(h('p', 'pour', 'Relecture'));
+    app.append(h('p', 'note', 'Page visible seulement avec #liste (et « outils: true »). Rien n’est enregistré.'));
+    CONFIG.jours.forEach((j, i) => {
+      const e = h('div', 'papier');
+      e.append(h('p', 'note mono', 'DOSSIER N°' + (i + 1) + ' · ' + jourFr(ouverture(i))));
+      j.enigme.forEach((l) => e.append(h('p', null, l)));
+      if (j.visuel) e.append(h('p', 'visuel', j.visuel));
+      if (j.mystere) j.mystere.mots.forEach((w, k) => e.append(h('p', null, (k + 1) + '. ' + w.def + ' → ' + w.mot + ' (lettre dorée : ' + w.mot[w.pos] + ')')));
+      e.append(h('p', 'note', 'Réponses acceptées : ' + j.reponses.join(' · ')), h('p', 'note', 'Indice : ' + j.indice), h('p', 'note', 'Réponse affichée : ' + j.solution));
+      const p = h('div', 'poeme');
+      j.poeme.forEach((l) => p.append(h('p', null, l)));
+      e.append(p);
+      app.append(e);
     });
-    go.onclick = () => { S.step = 7; S.t3 = Date.now(); ecrire(); render(); };
-    ecran.append(go); maj();
-  }
-
-  // ---------- Le bon ----------
-  function ecranBon() {
-    if (!S.bon) { S.bon = Date.now(); ecrire(); }
-    titre('Bravo ♥', 'Ton bon pour un date');
-    const t = h('div', 'ticket bon');
-    t.append(h('p', 'pre', 'BON POUR UN DATE'), h('p', 'gros', 'Pour ' + CONFIG.prenom));
-    CONFIG.date.forEach((gr, i) => t.append(h('p', 'ligne', gr.q + ' : ' + S.choix[i])));
-    const quand = new Date(S.bon).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-    const coupe = h('div', 'coupe');
-    coupe.append(h('p', 'ligne', 'Délivré le ' + quand), h('p', 'petit', CONFIG.messageFinal), h('p', 'petit', CONFIG.signature));
-    t.append(coupe);
-    ecran.append(t, h('p', 'note', 'Fais une capture d’écran de ce bon et montre-la-moi le jour où tu veux ton date.'));
   }
 
   function render() {
-    clearInterval(iv); ecran.replaceChildren();
-    const saison = SAISON[S.step] || 'automne';
-    if (document.documentElement.dataset.s !== saison) { document.documentElement.dataset.s = saison; particules(saison); }
-    ({ 0: ecranAccueil, 1: ecran1, 2: () => ecranAttente(S.t1, '', CONFIG.attente1), 3: ecran2, 4: () => ecranAttente(S.t2, 'Niveau 2 terminé'), 5: ecranJeu, 6: ecran4, 7: () => ecranAttente(S.t3, 'Niveau 4 terminé', CONFIG.attente3), 8: ecranBon }[S.step] || ecran1)();
+    clearInterval(iv); app.replaceChildren();
+    if (liste) ecranListe(); else if (!S.lance) ecranAccueil(); else if (vue !== null) ecranJour(vue); else ecranDossier();
     window.scrollTo(0, 0);
   }
 
-  // Outils pour toi (à ajouter à l’adresse, puis recharger) : #test (attentes de 8 s), #n2, #n3, #n4, #bon,
-  // #a1 #a2 #a3 (écrans d’attente), #reset (tout remettre à zéro)
+  // Outils pour toi (à ajouter à l’adresse, puis recharger) : #test (tous les dossiers ouverts), #liste (toutes les énigmes et réponses), #fin (tout résolu), #reset
   const hash = CONFIG.outils ? location.hash.slice(1) : '';
   if (hash === 'reset') { try { localStorage.removeItem(KEY); } catch (e) {} S = defaut(); history.replaceState(null, '', location.pathname); }
-  if (hash === 'test') ATTENTE = 8000;
-  if (hash === 'a1') { S.step = 2; S.t1 = Date.now(); }
-  if (hash === 'a2') { S.step = 4; S.t2 = Date.now(); }
-  if (hash === 'a3') { S.step = 7; S.t3 = Date.now(); }
-  if (hash === 'n2') S.step = 3;
-  if (hash === 'n3') S.step = 5;
-  if (hash === 'n4') S.step = 6;
-  if (hash === 'bon') { S.step = 8; S.bon = Date.now(); CONFIG.date.forEach((g, i) => { S.choix[i] = S.choix[i] || g.o[0]; }); }
-  $('pour').textContent = CONFIG.prenom + ' ❤️';
-  document.title = 'Chasse au Trésor';
+  if (hash === 'test') ignorerDates = true;
+  if (hash === 'liste') liste = true;
+  if (hash === 'fin') { S.lance = 1; CONFIG.jours.forEach((_, i) => { S.ok[i] = 1; }); ignorerDates = true; }
   render();
 </script>
 </body>
