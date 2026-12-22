@@ -338,9 +338,26 @@
     });
   }
 
+  // ---------- Avant le premier jour : la page reste fermée, avec un compte à rebours ----------
+  function ecranVerrouille() {
+    entete();
+    app.append(h('h1', null, 'Reviens le ' + jourFr(ouverture(0)) + ' ♥'));
+    app.append(h('p', null, 'Quelque chose t’attend ici, mais pas encore.'));
+    const c = h('p');
+    c.style.cssText = "font-family:'Fraunces',Georgia,serif;font-size:2.2rem;text-align:center;color:var(--or);margin:1.2rem 0";
+    app.append(c, h('p', 'note', 'La page s’ouvrira toute seule : reste simplement dessus, ou reviens à ce moment-là.'));
+    const tick = () => {
+      const r = ouverture(0) - Date.now();
+      if (r <= 0) { render(); return; }
+      const j = Math.floor(r / 86400000);
+      c.textContent = (j ? j + ' j ' : '') + fmt(r % 86400000);
+    };
+    iv = setInterval(tick, 1000); tick();
+  }
+
   function render() {
     clearInterval(iv); app.replaceChildren();
-    if (liste) ecranListe(); else if (!S.lance) ecranAccueil(); else if (vue !== null) ecranJour(vue); else ecranDossier();
+    if (liste) ecranListe(); else if (!ignorerDates && Date.now() < ouverture(0).getTime()) ecranVerrouille(); else if (!S.lance) ecranAccueil(); else if (vue !== null) ecranJour(vue); else ecranDossier();
     window.scrollTo(0, 0);
   }
 
