@@ -159,21 +159,21 @@
     heureOuverture: 0,         // chaque dossier s’ouvre à minuit (heure de Hind)
     outils: true,              // mets false juste avant d’envoyer le lien : ça désactive #test, #fin et #reset
     // Après un dossier résolu (sauf le dernier) : le message qui lui dit de te répondre et que tu reviens demain
-    apres: ['Envoie-moi un message pour me dire que tu l’as résolu, mon cœur.', 'Je reviens demain avec un nouvel indice.'],
-    apresFin: ['Envoie-moi un message : l’enquête est terminée, mais pas nous.'],
+    apres: ['Envoie-moi un message pour me dire que tu l’as résolu.', 'Je reviens demain avec un nouvel indice.'],
+    apresFin: [],
     // Un dossier par jour. « reponses » : toutes les réponses acceptées (sans tenir compte des accents, majuscules, espaces).
     // « visuel » : une ligne en gros (rébus, message codé). « mystere » : un mot mystère façon mots fléchés.
     jours: [
       {
         solution: 'Mind the gap',
-        enigme: ['Chère inspectrice Hind,', 'Mon cœur, voici un rébus pour une Londonienne d’un jour. Lis ces trois images à voix haute, en anglais, en écoutant les sons plus que les mots : tu entendras la phrase que répète chaque station de métro.', 'Quelle est cette phrase ?'],
+        enigme: ['Chère inspectrice Hind,', 'Voici un rébus pour une Londonienne d’un jour. Lis ces trois images à voix haute, en anglais, en écoutant les sons plus que les mots : tu entendras la phrase que répète chaque station de métro.', 'Quelle est cette phrase ?'],
         visuel: '🧠 🫖 🕳️',
         reponses: ['mind the gap', 'mind gap', 'mindthegap'],
         indice: 'Elle est écrite sur le quai, juste au bord, et une voix la répète à chaque arrêt.'
       },
       {
         solution: 'Obsession',
-        enigme: ['Mon cœur, une devinette.', 'Je ne frappe jamais avant d’entrer. Je m’installe dans la tête sans demander la permission. Plus on me chasse, plus je reviens m’asseoir. Et depuis quelque temps, je porte ton prénom.', 'Cette fois, la réponse est un mot français.', 'Qui suis-je ?'],
+        enigme: ['Une devinette.', 'Je ne frappe jamais avant d’entrer. Je m’installe dans la tête sans demander la permission. Plus on me chasse, plus je reviens m’asseoir. Et depuis quelque temps, je porte ton prénom.', 'Cette fois, la réponse est un mot français.', 'Qui suis-je ?'],
         reponses: ['obsession', 'une obsession', 'l obsession', 'idee fixe', 'une idee fixe', 'fixation'],
         indice: 'Une pensée qui revient en boucle, qu’on ne parvient pas à chasser.'
       },
@@ -186,7 +186,7 @@
       },
       {
         solution: 'Nomade',
-        enigme: ['Mon cœur, voici un mot mystère : trouve les six mots.', 'Une fois la grille remplie, un autre mot s’y cache : celui qui décrit le mieux ces vacances loin de chez nous.'],
+        enigme: ['Voici un mot mystère : trouve les six mots.', 'Une fois la grille remplie, un autre mot s’y cache : celui qui décrit le mieux ces vacances loin de chez nous.'],
         mystere: { mots: [
           { def: 'La ville où je suis, en français.', mot: 'LONDRES', pos: 2 },
           { def: 'Elle montre toujours le nord, aux explorateurs comme aux amoureux perdus.', mot: 'BOUSSOLE', pos: 1 },
@@ -200,7 +200,7 @@
       },
       {
         solution: 'Itinéraire',
-        enigme: ['Mon cœur, avant de partir, j’ai tout préparé. Lis cette lettre lentement : elle cache le mot que j’ai tracé sur une carte avant le départ.'],
+        enigme: ['Avant de partir, j’ai tout préparé. Lis cette lettre lentement : elle cache le mot que j’ai tracé sur une carte avant le départ.'],
         // « vers » : un poème dont les premières lettres forment la réponse (ITINÉRAIRE, 10 lignes). À réécrire avec tes mots,
         // en gardant les mêmes initiales : I T I N E R A I R E
         vers: [
@@ -221,7 +221,7 @@
       },
       {
         solution: '18',
-        enigme: ['Mon cœur, un calcul mental, sans calculatrice.', 'Prends le nombre de jours que je passe à Londres.', 'Multiplie-le par le nombre de lettres de ton prénom.', 'Retire ensuite deux fois le nombre de dossiers que tu as déjà résolus avant celui-ci.', 'Quel nombre obtiens-tu ?'],
+        enigme: ['Un calcul mental, sans calculatrice.', 'Prends le nombre de jours que je passe à Londres.', 'Multiplie-le par le nombre de lettres de ton prénom.', 'Retire ensuite deux fois le nombre de dossiers que tu as déjà résolus avant celui-ci.', 'Quel nombre obtiens-tu ?'],
         reponses: ['18', 'dix huit'],
         indice: 'Du 25 au 31 inclus, ça fait 7 jours. Tu as résolu 5 dossiers avant celui-ci.'
       },
@@ -239,10 +239,10 @@
       recompense: 'Une soirée de retrouvailles, au programme de ton choix.'
     },
     ratees: [
-      'Hmm, pas tout à fait, mon cœur.',
-      'Même Sherlock se trompe parfois, mon chat. Réessaie.',
-      'Relis l’énigme, mon bb : tout est dans les détails.',
-      'Élémentaire, mon amour… mais pas tout à fait.'
+      'Hmm, ce n’est pas ça, inspectrice.',
+      'Même Sherlock se trompe parfois. Réessaie.',
+      'Relis l’énigme : tout est dans les détails.',
+      'Élémentaire, ma chère Hind… mais pas tout à fait.'
     ],
     // le mot qui se cache derrière chaque tampon (un par dossier), écrit sur une carte postale
     mots: [
@@ -252,7 +252,7 @@
       'Tu me manques, mon amour. Je m’imagine déjà notre mariage : la salle, la musique, ton sourire quand tu entres.',
       'Tu me manques, mon cœur. Tout ce que je construis, je le construis pour nous deux et pour notre mariage.',
       'Tu me manques, mon chat. Encore un peu de patience, et je te raconte tout de vive voix.',
-      'Tu me manques, mon bb. Et un jour, on dira « oui » devant tous ceux qu’on aime : c’est mon plus beau projet.'
+      'Tu me manques. Et un jour, on dira « oui » devant tous ceux qu’on aime : c’est mon plus beau projet.'
     ]
   };
   // ========================
@@ -342,10 +342,12 @@
     ec.append(h('p', 'de', 'LONDRES · ' + jourFr(ouverture(i)).toUpperCase()), h('p', null, CONFIG.mots[i]), h('p', 'lignes', CONFIG.signature));
     corps.append(sc, ec);
     const t = h('span', 'timbre', '♥');
-    const k = h('div'); k.innerHTML = '<svg class="cachet" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35" fill="none" stroke="#2A5CA8" stroke-width="3"/><circle cx="40" cy="40" r="29" fill="none" stroke="#2A5CA8" stroke-width="1"/><text x="40" y="31" text-anchor="middle" font-size="9" fill="#2A5CA8" font-family="Special Elite, monospace">LONDON</text><text x="40" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="#2A5CA8" font-family="Special Elite, monospace">' + (CONFIG.premier[2] + i) + ' DEC</text></svg>';
+    const k = h('div'); k.innerHTML = '<svg class="cachet" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35" fill="none" stroke="#2A5CA8" stroke-width="3"/><circle cx="40" cy="40" r="29" fill="none" stroke="#2A5CA8" stroke-width="1"/><text x="40" y="31" text-anchor="middle" font-size="' + fsQ(i) + '" fill="#2A5CA8" font-family="Special Elite, monospace">' + QUARTIERS[i].toUpperCase() + '</text><text x="40" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="#2A5CA8" font-family="Special Elite, monospace">' + (CONFIG.premier[2] + i) + ' DEC</text></svg>';
     c.append(corps, t, k.firstChild); return c;
   }
 
+  const QUARTIERS = ['Westminster', 'Camden', 'Soho', 'Notting Hill', 'Shoreditch', 'Covent Garden', 'Greenwich'];
+  const fsQ = (i) => QUARTIERS[i].length >= 12 ? 6 : QUARTIERS[i].length > 9 ? 7 : 8.5;
   let fraichementResolu = -1;
 
   function theme() {
@@ -407,7 +409,7 @@
     CONFIG.jours.forEach((_, i) => {
       const ok = !!S.ok[i], c = col[i % 2], e = h('div');
       e.innerHTML = ok
-        ? '<svg viewBox="0 0 80 80" style="transform:rotate(' + rot[i % 7] + 'deg)"><circle cx="40" cy="40" r="35" fill="none" stroke="' + c + '" stroke-width="3"/><circle cx="40" cy="40" r="29" fill="none" stroke="' + c + '" stroke-width="1"/><text x="40" y="30" text-anchor="middle" font-size="9" fill="' + c + '" font-family="Special Elite, monospace">LONDON</text><text x="40" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="' + c + '" font-family="Special Elite, monospace">' + (CONFIG.premier[2] + i) + ' DEC</text><text x="40" y="62" text-anchor="middle" font-size="11" fill="' + c + '">✓</text></svg>'
+        ? '<svg viewBox="0 0 80 80" style="transform:rotate(' + rot[i % 7] + 'deg)"><circle cx="40" cy="40" r="35" fill="none" stroke="' + c + '" stroke-width="3"/><circle cx="40" cy="40" r="29" fill="none" stroke="' + c + '" stroke-width="1"/><text x="40" y="30" text-anchor="middle" font-size="' + fsQ(i) + '" fill="' + c + '" font-family="Special Elite, monospace">' + QUARTIERS[i].toUpperCase() + '</text><text x="40" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="' + c + '" font-family="Special Elite, monospace">' + (CONFIG.premier[2] + i) + ' DEC</text><text x="40" y="62" text-anchor="middle" font-size="11" fill="' + c + '">✓</text></svg>'
         : '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" fill="none" stroke="#B8AE92" stroke-width="2" stroke-dasharray="4 5"/><text x="40" y="47" text-anchor="middle" font-size="18" fill="#B8AE92">?</text></svg>';
       if (ok) { e.style.cursor = 'pointer'; e.onclick = () => { zone.replaceChildren(carteCourrier(i)); }; }
       g.append(e);
