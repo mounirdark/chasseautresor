@@ -89,7 +89,7 @@
     accueil: [
       'Chère inspectrice Hind,',
       'Mon cœur, quelqu’un a perdu le sien quelque part à Londres. Chaque jour, du 25 au 31 décembre, il laisse un indice derrière lui.',
-      'Résous chaque énigme : tu y trouveras tout ce que j’ai envie de te dire d’ici là. Je t’aime.'
+      'Résous chaque énigme : tu y trouveras tout ce que j’ai envie de te dire d’ici là.'
     ],
     bouton: 'Lancer la chasse au trésor',
     premier: [2026, 11, 25],   // année, mois (0 = janvier, 11 = décembre), jour du premier indice
@@ -103,30 +103,27 @@
     jours: [
       {
         solution: 'Mind the gap',
-        enigme: ['Chère inspectrice Hind,', 'Mon cœur, voici un rébus, en anglais, pour une Londonienne d’un jour. Ces deux images, lues à voix haute, forment la phrase que tu entendrais dans le métro, à chaque arrêt.', 'Quelle est cette phrase ?'],
-        visuel: '🧠  🕳️',
-        reponses: ['mind the gap', 'mind gap'],
-        indice: 'Elle est écrite sur le quai, juste au bord.',
-        poeme: ['Entre toi et moi, il n’y a qu’un petit écart', 'que je surveille à chaque arrêt, comme le disent les quais.', 'Je t’aime, mon cœur, et dans quelques jours', 'il n’y aura plus rien à surveiller.']
+        enigme: ['Chère inspectrice Hind,', 'Mon cœur, voici un rébus pour une Londonienne d’un jour. Lis ces trois images à voix haute, en anglais, en écoutant les sons plus que les mots : tu entendras la phrase que répète chaque station de métro.', 'Quelle est cette phrase ?'],
+        visuel: '🧠 🫖 🕳️',
+        reponses: ['mind the gap', 'mind gap', 'mindthegap'],
+        indice: 'Elle est écrite sur le quai, juste au bord, et une voix la répète à chaque arrêt.'
       },
       {
-        solution: 'Oyster',
-        enigme: ['Mon cœur, je suis un mollusque, et pourtant je prends le métro tous les jours sans jamais descendre au mauvais arrêt.', 'On me pose sur un lecteur jaune pour franchir les portillons, et je suis aussi bleue que la mer.', 'Qui suis-je ?'],
-        reponses: ['oyster', 'oyster card', 'carte oyster', 'huitre', 'une huitre'],
-        indice: 'Mon nom anglais est celui d’un coquillage.',
-        poeme: ['Je ne sais pas voyager sans toi,', 'même avec la carte bleue du métro.', 'Chaque trajet me ramène à la même idée :', 'je t’aime, et c’est toi, ma destination.']
+        solution: 'Obsession',
+        enigme: ['Mon cœur, une devinette.', 'Je ne frappe jamais avant d’entrer. Je m’installe dans la tête sans demander la permission. Plus on me chasse, plus je reviens m’asseoir. Et depuis quelque temps, je porte ton prénom.', 'Qui suis-je ?'],
+        reponses: ['obsession', 'une obsession', 'l obsession', 'idee fixe', 'une idee fixe', 'fixation'],
+        indice: 'Une pensée qui revient en boucle, qu’on ne parvient pas à chasser.'
       },
       {
         solution: 'Underground',
-        enigme: ['Jules César écrivait en secret : il décalait chaque lettre de l’alphabet d’autant de rangs que son prénom compte de lettres.', 'Voici un mot que je n’ai pas osé écrire en clair. C’est le nom officiel du plus vieux métro du monde, celui que j’emprunte tous les jours ici.'],
+        enigme: ['Jules César écrivait en secret : chaque lettre de ses messages était déplacée dans l’alphabet.', 'Voici un mot que je n’ai pas osé écrire en clair. C’est le nom officiel du plus vieux métro du monde, celui que j’emprunte tous les jours ici.'],
         visuel: 'ZSIJWLWTZSI',
         reponses: ['underground', 'the underground'],
-        indice: 'Le prénom César a 5 lettres : recule chaque lettre de 5 rangs dans l’alphabet.',
-        poeme: ['Sous la ville, des tunnels et des lumières,', 'des gens qui courent, et moi qui pense à toi.', 'Je t’aime, c’est tout ce que je murmure', 'à la station où tu n’es pas.']
+        indice: 'Le décalage est le même pour toutes les lettres, toujours dans le même sens. Essaie plusieurs décalages jusqu’à ce qu’un mot apparaisse.'
       },
       {
         solution: 'Nomade',
-        enigme: ['Mon cœur, voici un mot mystère : trouve les six mots, puis lis la colonne dorée de haut en bas.', 'Elle te donnera le mot qui décrit le mieux ces vacances loin de chez nous.'],
+        enigme: ['Mon cœur, voici un mot mystère : trouve les six mots.', 'Une fois la grille remplie, un autre mot s’y cache : celui qui décrit le mieux ces vacances loin de chez nous.'],
         mystere: { mots: [
           { def: 'La ville où je suis, en français.', mot: 'LONDRES', pos: 2 },
           { def: 'Elle montre toujours le nord, aux explorateurs comme aux amoureux perdus.', mot: 'BOUSSOLE', pos: 1 },
@@ -136,31 +133,41 @@
           { def: 'Un arrêt pendant un long voyage.', mot: 'ESCALE', pos: 0 }
         ] },
         reponses: ['nomade'],
-        indice: 'La colonne dorée contient une lettre de chaque mot.',
-        poeme: ['Nomade, c’est celui qui voyage', 'sans jamais savoir où il va dormir,', 'mais qui sait très bien où est son cœur :', 'je t’aime, et il est avec toi.']
+        indice: 'Regarde les cases d’une couleur différente, de haut en bas.'
       },
       {
         solution: 'Itinéraire',
-        enigme: ['Mon cœur, avant de partir, j’ai préparé quelque chose. Il fallait tout prévoir : les lieux, les horaires, les trajets.', 'Remets ces lettres dans l’ordre : elles forment ce que j’ai tracé sur une carte avant le départ.'],
-        visuel: 'R N T E I I E A I R',
+        enigme: ['Mon cœur, avant de partir, j’ai tout préparé. Lis cette lettre lentement : elle cache le mot que j’ai tracé sur une carte avant le départ.'],
+        // « vers » : un poème dont les premières lettres forment la réponse (ITINÉRAIRE, 10 lignes). À réécrire avec tes mots,
+        // en gardant les mêmes initiales : I T I N E R A I R E
+        vers: [
+          'Il y a des villes que l’on rêve de traverser à deux,',
+          'Tant de rues, tant de ponts, tant de chemins,',
+          'Imaginés un par un avant même de partir,',
+          'Nuit et jour, je les ai tracés sur la carte,',
+          'Et chaque détour finit par me ramener à toi,',
+          'Rien n’est laissé au hasard, sauf le moment où je te retrouve,',
+          'Avec toi, j’irais plus loin que n’importe quelle carte,',
+          'Il suffit d’un jour, d’une gare, d’une main tendue,',
+          'Retrouver le chemin, c’est tout ce que je demande,',
+          'Et le reste, on l’inventera ensemble.'
+        ],
+        apresVers: ['Quel est le mot caché ?'],
         reponses: ['itineraire', 'l itineraire', 'un itineraire'],
-        indice: 'On le trace sur une carte, du point de départ jusqu’à l’arrivée.',
-        poeme: ['Tous les chemins mènent à toi,', 'même ceux que je n’ai pas prévus.', 'Je t’aime, et quel que soit l’itinéraire,', 'c’est toi, l’arrivée.']
+        indice: 'Regarde la première lettre de chaque ligne de la lettre.'
       },
       {
-        solution: 'Rendez-vous',
-        enigme: ['Mon cœur, une dernière devinette avant le dossier final.', 'On me donne, mais je ne coûte rien. On me fixe, mais je ne suis pas cassé. On peut me rater, on peut me remettre à plus tard, mais je suis ce que j’attends le plus dans les jours qui viennent.', 'Qui suis-je ?'],
-        reponses: ['rendez vous', 'un rendez vous', 'le rendez vous', 'rdv'],
-        indice: 'Il se donne à deux, à une heure précise.',
-        poeme: ['Un rendez-vous, c’est une heure, un lieu,', 'et deux personnes qui ont hâte.', 'Le nôtre est dans quelques jours,', 'et je t’aime déjà à chaque minute d’avance.']
+        solution: '88',
+        enigme: ['Mon cœur, un calcul mental, sans calculatrice.', 'Pendant mes 7 jours à Londres, je prends le métro 2 fois par jour, à 3,50 £ le trajet.', 'Je monte aussi dans la grande roue : 36 £, mais j’ai 25 % de réduction.', 'Et j’achète 3 thés à 4 £ pièce.', 'Combien ai-je dépensé en tout, en livres ?'],
+        reponses: ['88', '88 livres', '88 gbp', '88 pounds'],
+        indice: 'Commence par le métro : 2 trajets par jour pendant 7 jours. Et 25 % de réduction, c’est payer les trois quarts du prix.'
       },
       {
         solution: 'Mounir',
         recap: true,
         enigme: ['Dernière pièce du dossier, inspectrice Hind.', 'Un cœur a disparu à Londres. Il n’a pas été volé : il a été emporté par quelqu’un qui pense à toi tous les jours.', 'Pour trouver son nom, prends la première lettre de chacune des six réponses que tu as trouvées, dans l’ordre des jours.', 'Qui est le coupable ?'],
         reponses: ['mounir'],
-        indice: 'Le premier jour, la réponse était « Mind the gap » : commence par le M.',
-        poeme: ['Affaire résolue : le coupable, c’est moi.', 'J’ai laissé mon cœur quelque part près de toi,', 'et je rentre le récupérer, mon amour,', 'avec toutes les choses que je n’ai pas dites.']
+        indice: 'Le premier jour, la réponse était « Mind the gap » : commence par le M.'
       }
     ],
     finale: {
@@ -290,6 +297,8 @@
     const e = h('div', 'papier mono');
     j.enigme.forEach((l) => e.append(h('p', null, l)));
     if (j.visuel) e.append(h('p', 'visuel', j.visuel));
+    if (j.vers) { const v = h('div', 'poeme'); v.style.margin = '.6rem 0 .9rem'; j.vers.forEach((l) => v.append(h('p', null, l))); e.append(v); }
+    (j.apresVers || []).forEach((l) => e.append(h('p', null, l)));
     if (j.mystere) e.append(grilleMystere(i, j));
     if (j.recap) {
       const r = h('div'); r.style.margin = '.6rem 0 .9rem';
@@ -298,11 +307,7 @@
     }
     app.append(e);
     if (ok) {
-      app.append(h('p', 'note', 'Bravo, inspectrice. La réponse était : ' + (j.solution || j.reponses[0]) + '. Voici ce que cache ce dossier :'));
-      const p = h('div', 'papier poeme');
-      j.poeme.forEach((l) => p.append(h('p', null, l)));
-      p.append(h('p', 'note', CONFIG.signature));
-      app.append(p);
+      app.append(h('p', 'note', 'Bravo, inspectrice. La réponse était : ' + (j.solution || j.reponses[0]) + '.'));
       (i < NB - 1 ? CONFIG.apres : CONFIG.apresFin).forEach((l) => app.append(h('p', null, l)));
       return;
     }
@@ -329,11 +334,10 @@
       e.append(h('p', 'note mono', 'DOSSIER N°' + (i + 1) + ' · ' + jourFr(ouverture(i))));
       j.enigme.forEach((l) => e.append(h('p', null, l)));
       if (j.visuel) e.append(h('p', 'visuel', j.visuel));
+      if (j.vers) j.vers.forEach((l) => e.append(h('p', 'poeme', l)));
+      (j.apresVers || []).forEach((l) => e.append(h('p', null, l)));
       if (j.mystere) j.mystere.mots.forEach((w, k) => e.append(h('p', null, (k + 1) + '. ' + w.def + ' → ' + w.mot + ' (lettre dorée : ' + w.mot[w.pos] + ')')));
       e.append(h('p', 'note', 'Réponses acceptées : ' + j.reponses.join(' · ')), h('p', 'note', 'Indice : ' + j.indice), h('p', 'note', 'Réponse affichée : ' + j.solution));
-      const p = h('div', 'poeme');
-      j.poeme.forEach((l) => p.append(h('p', null, l)));
-      e.append(p);
       app.append(e);
     });
   }
