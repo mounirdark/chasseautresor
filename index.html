@@ -524,9 +524,6 @@
       (i < NB - 1 ? CONFIG.apres : CONFIG.apresFin).forEach((l) => app.append(h('p', null, l)));
       return;
     }
-    const ind = h('button', 'ghost', 'Un indice ?'); ind.type = 'button';
-    const texteInd = h('p', 'indice'); texteInd.hidden = true; texteInd.textContent = j.indice;
-    ind.onclick = () => { texteInd.hidden = false; ind.hidden = true; };
     const row = h('div', 'row'), inp = h('input'), b = h('button', null, 'Valider'), err = h('p', 'erreur');
     inp.placeholder = 'Ta réponse'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Ta réponse'); b.type = 'button';
     const go = () => {
@@ -535,7 +532,7 @@
     };
     b.onclick = go; inp.onkeydown = (ev) => { if (ev.key === 'Enter') go(); };
     row.append(inp, b);
-    app.append(ind, texteInd, row, err);
+    app.append(row, err);
   }
 
   // ---------- Relecture (pour toi) : toutes les énigmes, réponses et poèmes sur une page ----------
