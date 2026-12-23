@@ -61,6 +61,11 @@
   @keyframes decolle { 0% { transform: translate(0, 0) rotate(0); } 42% { transform: translate(48vw, 0) rotate(0); } 100% { transform: translate(135vw, -78vh) rotate(-24deg) scale(.7); } }
   .nuage { position: absolute; background: #fff; border-radius: 50px; opacity: .9; animation: derive linear infinite; }
   @keyframes derive { from { transform: translateX(0); } to { transform: translateX(-130vw); } }
+  .fete { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+  .petale { position: fixed; top: -3rem; pointer-events: none; z-index: 61; animation: tombe linear forwards; }
+  .petale.monte { top: auto; bottom: -3rem; animation-name: monte; }
+  @keyframes tombe { to { transform: translate(var(--dx), 112vh) rotate(360deg); } }
+  @keyframes monte { 60% { opacity: 1; } to { transform: translate(var(--dx), -112vh) rotate(-30deg); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .avion, .nuage { animation: none; } }
 </style>
 </head>
@@ -116,10 +121,10 @@
       },
       {
         solution: 'Underground',
-        enigme: ['Jules César écrivait en secret : chaque lettre de ses messages était déplacée dans l’alphabet.', 'Voici un mot que je n’ai pas osé écrire en clair. C’est le nom officiel du plus vieux métro du monde, celui que j’emprunte tous les jours ici.'],
+        enigme: ['Un empereur romain avait une façon bien à lui de garder ses secrets.', 'Voici un mot que je n’ai pas osé écrire en clair : le nom du plus vieux métro du monde.'],
         visuel: 'ZSIJWLWTZSI',
         reponses: ['underground', 'the underground'],
-        indice: 'Le décalage est le même pour toutes les lettres, toujours dans le même sens. Essaie plusieurs décalages jusqu’à ce qu’un mot apparaisse.'
+        indice: 'Un grand nom de l’Antiquité romaine, et un alphabet qui ne tourne pas rond.'
       },
       {
         solution: 'Nomade',
@@ -241,6 +246,7 @@
       f.append(h('p', 'tampon', 'AFFAIRE CLASSÉE'), h('h1', null, c.titre));
       c.texte.forEach((l) => f.append(h('p', null, l)));
       f.append(h('p', 'poeme', c.recompense), h('p', 'note', CONFIG.signature));
+      const encore = h('button', 'ghost', 'Revoir le feu d’artifice ♥'); encore.type = 'button'; encore.onclick = fete; f.append(encore);
       app.append(f);
     }
     let prochain = -1;
@@ -268,18 +274,19 @@
     const W = Math.max(...mots.map((w) => maxPos - w.pos + w.mot.length));
     const box = h('div', 'mys');
     mots.forEach((w, k) => {
+      const cels = [];
       box.append(h('p', 'def', (k + 1) + '. ' + w.def));
       const ligne = h('div', 'rang'); ligne.style.gridTemplateColumns = 'repeat(' + W + ', minmax(0, 1.9rem))';
       for (let c = 0; c < w.mot.length; c++) {
         const cel = h('span', 'lettre' + (c === w.pos ? ' cle' : ''), fait[k] ? w.mot[c] : '');
         cel.style.gridColumn = String(maxPos - w.pos + c + 1);
-        ligne.append(cel);
+        ligne.append(cel); cels.push(cel);
       }
       box.append(ligne);
       if (!fait[k]) {
-        const inp = h('input', 'petit'); inp.maxLength = w.mot.length; inp.placeholder = w.mot.length + ' lettres'; inp.autocomplete = 'off';
+        const inp = h('input', 'petit'); inp.maxLength = w.mot.length; inp.placeholder = 'Écris le mot (' + w.mot.length + ' lettres)'; inp.autocomplete = 'off';
         inp.setAttribute('aria-label', 'Mot ' + (k + 1));
-        inp.oninput = () => { if (norm(inp.value) === norm(w.mot)) { fait[k] = 1; ecrire(); render(); } };
+        inp.oninput = () => { const t = inp.value.toUpperCase().replace(/[^A-ZÀ-ÝÇ]/g, ''); cels.forEach((c, x) => { c.textContent = t[x] || ''; }); if (norm(inp.value) === norm(w.mot)) { fait[k] = 1; ecrire(); render(); } };
         box.append(inp);
       }
     });
@@ -359,10 +366,42 @@
     iv = setInterval(tick, 1000); tick();
   }
 
+  // ---------- La fête : feu d’artifice, fleurs et cœurs ----------
+  function fete() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = h('canvas', 'fete'); document.body.append(cv);
+    const g = cv.getContext('2d'); let W = 0, H = 0;
+    const fit = () => { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }; fit();
+    const fus = [], ps = [], t0 = Date.now(), DUR = 14000;
+    const couls = ['#E9B44C', '#FF6B8B', '#F4ECD8', '#FF9E3D', '#C77DFF', '#7FDBFF'];
+    const boum = (x, y, c) => { const n = 80, forme = Math.random() < .5; for (let k = 0; k < n; k++) { const a = Math.PI * 2 * k / n, v = (forme ? 3.4 : 1.5 + Math.random() * 3.2); ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vie: 1, c }); } };
+    const boucle = () => {
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(0, 0, W, H);
+      g.globalCompositeOperation = 'lighter';
+      if (Date.now() - t0 < DUR && Math.random() < .05) fus.push({ x: W * (.12 + Math.random() * .76), y: H, vy: -(H * .012), cible: H * (.12 + Math.random() * .32), c: couls[Math.floor(Math.random() * couls.length)] });
+      for (let k = fus.length - 1; k >= 0; k--) { const f = fus[k]; f.y += f.vy; g.globalAlpha = 1; g.fillStyle = f.c; g.fillRect(f.x, f.y, 2, 8); if (f.y <= f.cible) { boum(f.x, f.y, f.c); fus.splice(k, 1); } }
+      for (let k = ps.length - 1; k >= 0; k--) { const p = ps[k]; p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .985; p.vie -= .011; if (p.vie <= 0) { ps.splice(k, 1); continue; } g.globalAlpha = p.vie; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, 2.2, 0, 6.3); g.fill(); }
+      if (Date.now() - t0 > DUR && !fus.length && !ps.length) { cv.remove(); return; }
+      requestAnimationFrame(boucle);
+    };
+    requestAnimationFrame(boucle);
+    const flo = ['🌸', '🌷', '🌹', '🌺', '💐', '🌼'], coe = ['❤️', '💖', '💕', '💗', '♥'];
+    const iv2 = setInterval(() => {
+      if (Date.now() - t0 > DUR) { clearInterval(iv2); return; }
+      const monte = Math.random() < .4, list = monte ? coe : flo;
+      const e = h('span', 'petale' + (monte ? ' monte' : ''), list[Math.floor(Math.random() * list.length)]);
+      e.style.left = (Math.random() * 96) + '%'; e.style.fontSize = (18 + Math.random() * 20) + 'px';
+      e.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); e.style.animationDuration = (5 + Math.random() * 4) + 's';
+      document.body.append(e); setTimeout(() => e.remove(), 9500);
+    }, 220);
+  }
+  let feteFaite = false;
+
   function render() {
     clearInterval(iv); app.replaceChildren();
     if (liste) ecranListe(); else if (!ignorerDates && Date.now() < ouverture(0).getTime()) ecranVerrouille(); else if (!S.lance) ecranAccueil(); else if (vue !== null) ecranJour(vue); else ecranDossier();
     window.scrollTo(0, 0);
+    if (!liste && !feteFaite && tousOk() && S.lance && ouvert(NB - 1)) { feteFaite = true; fete(); }
   }
 
   // Outils pour toi (à ajouter à l’adresse, puis recharger) : #test (tous les dossiers ouverts), #liste (toutes les énigmes et réponses), #fin (tout résolu), #reset
