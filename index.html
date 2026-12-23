@@ -94,6 +94,9 @@
   .passeport h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.15rem; margin: 0 0 .6rem; color: var(--or); }
   .papier .note { color: #6B5A3A; }
   .papier .ghost { color: var(--encre); border-color: var(--encre); }
+  .mots { position: relative; margin: 0 0 .5rem; }
+  .mots input.sur { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; padding: 0; border: 0; border-radius: 0; cursor: text; }
+  .mots:focus-within .lettre { border-color: var(--rouge); box-shadow: 0 0 0 2px rgba(200, 32, 47, .25); }
   .timbres { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; background: var(--papier); border-radius: 6px; padding: .5rem; }
   .timbres svg { width: 100%; height: auto; display: block; }
   @media (prefers-reduced-motion: reduce) { .avion, .nuage, .tampon.frappe, .tremble, .cadenas { animation: none; } }
@@ -404,22 +407,24 @@
     const maxPos = Math.max(...mots.map((w) => w.pos));
     const W = Math.max(...mots.map((w) => maxPos - w.pos + w.mot.length));
     const box = h('div', 'mys');
+    if (mots.some((w, k) => !fait[k])) box.append(h('p', 'note', 'Touche une ligne de cases pour écrire le mot directement dedans.'));
     mots.forEach((w, k) => {
       const cels = [];
       box.append(h('p', 'def', (k + 1) + '. ' + w.def));
-      const ligne = h('div', 'rang'); ligne.style.gridTemplateColumns = 'repeat(' + W + ', minmax(0, 1.9rem))';
+      const wrap = h('div', 'mots'), ligne = h('div', 'rang'); ligne.style.gridTemplateColumns = 'repeat(' + W + ', minmax(0, 1.9rem))';
       for (let c = 0; c < w.mot.length; c++) {
         const cel = h('span', 'lettre' + (c === w.pos ? ' cle' : ''), fait[k] ? w.mot[c] : '');
         cel.style.gridColumn = String(maxPos - w.pos + c + 1);
         ligne.append(cel); cels.push(cel);
       }
-      box.append(ligne);
+      wrap.append(ligne);
       if (!fait[k]) {
-        const inp = h('input', 'petit'); inp.maxLength = w.mot.length; inp.placeholder = 'Écris le mot (' + w.mot.length + ' lettres)'; inp.autocomplete = 'off';
-        inp.setAttribute('aria-label', 'Mot ' + (k + 1));
+        const inp = h('input', 'sur'); inp.maxLength = w.mot.length; inp.autocomplete = 'off'; inp.autocapitalize = 'characters'; inp.spellcheck = false;
+        inp.setAttribute('autocorrect', 'off'); inp.setAttribute('aria-label', 'Mot ' + (k + 1) + ' (' + w.mot.length + ' lettres)');
         inp.oninput = () => { const t = inp.value.toUpperCase().replace(/[^A-ZÀ-ÝÇ]/g, ''); cels.forEach((c, x) => { c.textContent = t[x] || ''; }); if (norm(inp.value) === norm(w.mot)) { fait[k] = 1; ecrire(); render(); } };
-        box.append(inp);
+        wrap.append(inp);
       }
+      box.append(wrap);
     });
     return box;
   }
