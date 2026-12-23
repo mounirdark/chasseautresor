@@ -66,7 +66,37 @@
   .petale.monte { top: auto; bottom: -3rem; animation-name: monte; }
   @keyframes tombe { to { transform: translate(var(--dx), 112vh) rotate(360deg); } }
   @keyframes monte { 60% { opacity: 1; } to { transform: translate(var(--dx), -112vh) rotate(-30deg); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .avion, .nuage { animation: none; } }
+  /* Thème selon l’heure : les couleurs changent via les variables de :root */
+  body { transition: background .6s; }
+  .jourvue .ville { opacity: .15; }
+  .decor { position: fixed; right: -14px; bottom: 0; width: min(62vw, 270px); opacity: .3; z-index: -1; pointer-events: none; }
+  .decor svg { width: 100%; height: auto; display: block; }
+  .illus { margin: .2rem 0 .9rem; border-radius: 8px; overflow: hidden; }
+  .illus svg { width: 100%; height: auto; display: block; }
+  /* Tampon qui s’écrase */
+  .tampon.frappe { animation: frappe .5s cubic-bezier(.2, .9, .3, 1.15) both; }
+  @keyframes frappe { 0% { transform: rotate(-6deg) scale(3.2); opacity: 0; } 65% { transform: rotate(-6deg) scale(.9); opacity: 1; } 100% { transform: rotate(-6deg) scale(1); opacity: 1; } }
+  .tremble { animation: tremble .45s .3s both; }
+  @keyframes tremble { 0%, 100% { transform: none; } 20% { transform: translate(-4px, 2px); } 40% { transform: translate(4px, -2px); } 60% { transform: translate(-3px, 1px); } 80% { transform: translate(2px, -1px); } }
+  /* Pochettes en carton et cadenas */
+  .jour:not(.ferme) { background: linear-gradient(#EBD6AB, #DFC38C); border-left: 9px solid #C4A062; border-radius: 6px 14px 14px 6px; }
+  .cadenas { display: inline-block; animation: saute 1.8s ease-out forwards; }
+  @keyframes saute { 0% { transform: rotate(0); opacity: 1; } 15% { transform: rotate(-22deg); } 30% { transform: rotate(18deg); } 45% { transform: rotate(-12deg); } 100% { transform: translateY(-26px) rotate(40deg); opacity: 0; font-size: .1px; } }
+  .son { position: fixed; top: .6rem; right: .6rem; z-index: 40; padding: .35rem .6rem; border-radius: 999px; background: rgba(244, 236, 216, .16); color: var(--papier); font-size: 1.05rem; line-height: 1; }
+  /* Carte d’inspectrice */
+  .carte { display: flex; gap: .9rem; align-items: center; background: linear-gradient(135deg, #F4ECD8, #E4D3AB); color: var(--encre); border-radius: 12px; border-left: 7px solid var(--rouge); padding: .8rem 1rem; margin: 0 0 1rem; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+  .carte svg { width: 3.4rem; height: 3.4rem; flex: none; }
+  .carte p { margin: 0; }
+  .carte .nom { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.35rem; line-height: 1.2; }
+  .carte .cl { font-family: 'Special Elite', monospace; font-size: .72rem; letter-spacing: .04em; color: #6B5A3A; }
+  .plan { display: block; width: 100%; height: auto; margin: 0 0 1.1rem; border-radius: 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+  .passeport { background: #1B4F3A; color: var(--papier); border-radius: 10px; padding: 1rem 1rem .6rem; margin: 1.2rem 0 0; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+  .passeport h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.15rem; margin: 0 0 .6rem; color: var(--or); }
+  .papier .note { color: #6B5A3A; }
+  .papier .ghost { color: var(--encre); border-color: var(--encre); }
+  .timbres { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; background: var(--papier); border-radius: 6px; padding: .5rem; }
+  .timbres svg { width: 100%; height: auto; display: block; }
+  @media (prefers-reduced-motion: reduce) { .avion, .nuage, .tampon.frappe, .tremble, .cadenas { animation: none; } }
 </style>
 </head>
 <body>
@@ -224,6 +254,100 @@
     setTimeout(() => { o.remove(); suite(); }, 3400);
   }
 
+  // ---------- Décors, cartes, tampons et sons ----------
+  const OR = '#E9B44C';
+  const DECORS = [
+    // 1 · le métro (cocarde, sans texte)
+    `<svg viewBox="0 0 200 260" aria-hidden="true"><circle cx="100" cy="125" r="66" fill="none" stroke="#C8202F" stroke-width="22"/><rect x="18" y="108" width="164" height="34" fill="#1D4E9A"/><rect x="0" y="238" width="200" height="4" fill="${OR}"/></svg>`,
+    // 2 · la cabine rouge
+    `<svg viewBox="0 0 200 260" aria-hidden="true"><g stroke="#0A1226" stroke-width="2"><rect x="88" y="54" width="24" height="16" fill="#C8202F"/><path d="M64 74 Q100 46 136 74Z" fill="#C8202F"/><rect x="64" y="74" width="72" height="166" fill="#C8202F"/></g><g fill="#F4ECD8"><rect x="72" y="86" width="24" height="30"/><rect x="104" y="86" width="24" height="30"/><rect x="72" y="122" width="24" height="30"/><rect x="104" y="122" width="24" height="30"/><rect x="72" y="158" width="24" height="30"/><rect x="104" y="158" width="24" height="30"/></g><rect x="0" y="240" width="200" height="4" fill="${OR}"/></svg>`,
+    // 3 · Big Ben
+    `<svg viewBox="0 0 200 260" aria-hidden="true"><g fill="#0A1226" stroke="${OR}" stroke-width="2"><rect x="78" y="96" width="44" height="146"/><rect x="72" y="84" width="56" height="14"/><polygon points="78,84 122,84 100,22"/><rect x="97" y="6" width="6" height="18"/><circle cx="100" cy="128" r="16" fill="#F4ECD8"/></g><path d="M100 128V116M100 128L108 132" stroke="#0A1226" stroke-width="2.5" stroke-linecap="round"/><rect x="0" y="242" width="200" height="4" fill="${OR}"/></svg>`,
+    // 4 · le London Eye
+    `<svg viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="${OR}" stroke-width="2"><circle cx="100" cy="112" r="80"/><circle cx="100" cy="112" r="6"/><path d="M100 32V192M20 112H180M43 55L157 169M157 55L43 169"/><path d="M100 112L56 246M100 112L144 246" stroke-width="5"/></g><g fill="#F4ECD8"><circle cx="100" cy="32" r="5"/><circle cx="140" cy="43" r="5"/><circle cx="169" cy="72" r="5"/><circle cx="180" cy="112" r="5"/><circle cx="169" cy="152" r="5"/><circle cx="140" cy="181" r="5"/><circle cx="100" cy="192" r="5"/><circle cx="60" cy="181" r="5"/><circle cx="31" cy="152" r="5"/><circle cx="20" cy="112" r="5"/><circle cx="31" cy="72" r="5"/><circle cx="60" cy="43" r="5"/></g><rect x="0" y="246" width="200" height="4" fill="${OR}"/></svg>`,
+    // 5 · Tower Bridge
+    `<svg viewBox="0 0 200 260" aria-hidden="true"><g fill="#0A1226" stroke="${OR}" stroke-width="2"><rect x="30" y="100" width="36" height="140"/><polygon points="30,100 66,100 48,64"/><rect x="134" y="100" width="36" height="140"/><polygon points="134,100 170,100 152,64"/><rect x="66" y="118" width="68" height="10"/></g><g fill="none" stroke="${OR}" stroke-width="2"><path d="M0 200Q20 130 48 100M152 100Q180 130 200 200M66 128Q100 176 134 128"/></g><rect x="0" y="198" width="200" height="6" fill="${OR}" opacity=".7"/><rect x="0" y="240" width="200" height="4" fill="${OR}"/></svg>`,
+    // 6 · la péniche
+    `<svg viewBox="0 0 200 260" aria-hidden="true"><g stroke="#0A1226" stroke-width="2"><rect x="124" y="118" width="12" height="40" fill="#8A8F9E"/><polygon points="14,168 186,168 166,214 34,214" fill="#2F6B4F"/><rect x="50" y="138" width="104" height="30" fill="#F4ECD8"/></g><g fill="#1D4E9A"><rect x="60" y="146" width="16" height="14"/><rect x="86" y="146" width="16" height="14"/><rect x="112" y="146" width="16" height="14"/></g><g fill="#F4ECD8" opacity=".6"><circle cx="132" cy="106" r="7"/><circle cx="140" cy="90" r="9"/><circle cx="130" cy="72" r="11"/></g><path d="M0 226Q25 216 50 226T100 226T150 226T200 226M0 242Q25 232 50 242T100 242T150 242T200 242" fill="none" stroke="${OR}" stroke-width="2"/></svg>`,
+    // 7 · le Shard, les étoiles et les cœurs
+    `<svg viewBox="0 0 200 260" aria-hidden="true"><polygon points="100,8 134,242 66,242" fill="#0A1226" stroke="${OR}" stroke-width="2"/><path d="M100 8V242M84 120H116M78 170H122" stroke="${OR}" stroke-width="1.4" fill="none"/><g fill="${OR}" font-size="22"><text x="20" y="60">★</text><text x="150" y="90">★</text><text x="34" y="150">★</text><text x="152" y="170" fill="#FF6B8B">♥</text><text x="14" y="214" fill="#FF6B8B">♥</text></g></svg>`
+  ];
+  const ILLUS = {
+    // quai de métro : la ligne jaune, le vide, la rame (sans aucun texte)
+    0: `<svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="#1B2438"/><rect x="0" y="76" width="160" height="44" fill="#4B5470"/><rect x="132" y="76" width="28" height="6" fill="#F2C200"/><rect x="160" y="76" width="18" height="44" fill="#05070D"/><path d="M162 100H176M162 108H176" stroke="#8A8F9E" stroke-width="3"/><rect x="178" y="22" width="122" height="64" fill="#C8202F"/><rect x="178" y="60" width="122" height="7" fill="#F4ECD8"/><g fill="#F4ECD8"><rect x="188" y="32" width="26" height="22"/><rect x="224" y="32" width="26" height="22"/><rect x="260" y="32" width="26" height="22"/></g><rect x="178" y="86" width="122" height="34" fill="#05070D"/><circle cx="196" cy="96" r="7" fill="#8A8F9E"/><circle cx="276" cy="96" r="7" fill="#8A8F9E"/></svg>`,
+    // carte bleue posée sur un lecteur jaune (sans aucun texte)
+    1: `<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" fill="#1B2438"/><rect x="170" y="22" width="110" height="88" rx="10" fill="#F2C200"/><circle cx="225" cy="66" r="22" fill="none" stroke="#7A6200" stroke-width="4"/><circle cx="225" cy="66" r="9" fill="#7A6200"/><g transform="rotate(-8 100 70)"><rect x="30" y="28" width="150" height="92" rx="10" fill="#1E5BC6"/><rect x="30" y="52" width="150" height="14" fill="#0E2F6E"/><rect x="46" y="78" width="26" height="20" rx="3" fill="#E9B44C"/><path d="M130 84q10 -10 20 0M124 92q16 -16 32 0" fill="none" stroke="#F4ECD8" stroke-width="3" stroke-linecap="round"/></g></svg>`
+  };
+  const VILLE_PTS = [[40, 142], [92, 98], [136, 130], [182, 80], [226, 114], [264, 66], [292, 124]];
+  const AVION_PETIT = '<g><path d="M0 9L16 9Q21 9 21 11.5Q21 14 16 14L0 14Z" fill="#F28A1E"/><path d="M8 9L5 1L11 1L15 9Z" fill="#F28A1E"/><path d="M8 14L5 22L11 22L15 14Z" fill="#E07A10"/></g>';
+  let fraichementResolu = -1;
+
+  function theme() {
+    const r = document.documentElement; if (!r || !r.style) return;
+    const hh = new Date().getHours();
+    const t = hh >= 5 && hh < 8 ? ['#2B2A52', '#8A4F6E'] : hh >= 8 && hh < 17 ? ['#1F4E79', '#3C7FB5'] : hh >= 17 && hh < 20 ? ['#3A2255', '#A84A3E'] : ['#0F1A33', '#1D2C52'];
+    r.style.setProperty('--nuit', t[0]); r.style.setProperty('--nuit2', t[1]);
+  }
+
+  // sons (Web Audio, sans fichier) : ils ne démarrent qu’après un clic
+  let AC = null;
+  const audio = () => { try { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } if (AC && AC.state === 'suspended') AC.resume(); } catch (e) {} return AC; };
+  const note = (a, f, t, d, vol) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05); };
+  function sonTampon() {
+    if (S.muet) return;
+    try {
+      const a = audio(); if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+      o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + .22); g.gain.setValueAtTime(.6, t); g.gain.exponentialRampToValueAtTime(.001, t + .25);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .3);
+      note(a, 880, t + .18, .5, .16); note(a, 1318.5, t + .3, .8, .14);
+    } catch (e) {}
+  }
+  function sonFete() {
+    if (S.muet) return;
+    try { const a = audio(); if (!a) return; const t = a.currentTime; [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, k) => note(a, f, t + k * .16, .9, .14)); } catch (e) {}
+  }
+
+  function carteInspectrice(nb) {
+    const c = h('div', 'carte');
+    c.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="26" r="16" fill="rgba(233,180,76,.35)" stroke="#2B2418" stroke-width="5"/><path d="M38 38L56 56" stroke="#2B2418" stroke-width="7" stroke-linecap="round"/><path d="M19 23Q23 16 31 17" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+    const t = h('div');
+    t.append(h('p', 'cl', 'SCOTLAND YARD · BRIGADE DES CŒURS DISPARUS'), h('p', 'nom', 'Inspectrice ' + CONFIG.prenom), h('p', 'cl', 'MATRICULE 25-12-31 · ' + nb + '/' + NB + ' AFFAIRES RÉSOLUES'));
+    c.append(t); return c;
+  }
+
+  // la carte de Londres : un point par jour, la route de l’avion orange se trace jour après jour
+  function carteLondres() {
+    let last = -1; CONFIG.jours.forEach((_, i) => { if (ouvert(i)) last = i; });
+    const P = VILLE_PTS;
+    let s = '<svg class="plan" viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" rx="12" fill="#14213D"/><rect x="1.5" y="1.5" width="317" height="177" rx="11" fill="none" stroke="' + OR + '" stroke-opacity=".5" stroke-width="2"/>';
+    s += '<path d="M-4 104C40 62 70 150 120 108S200 56 240 96S300 88 324 70" fill="none" stroke="#2F5F94" stroke-width="16" stroke-opacity=".75" stroke-linecap="round"/>';
+    s += '<path d="M' + P.map((p) => p.join(' ')).join('L') + '" fill="none" stroke="#B9C2D8" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 5"/>';
+    if (last > 0) s += '<path d="M' + P.slice(0, last + 1).map((p) => p.join(' ')).join('L') + '" fill="none" stroke="#F28A1E" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>';
+    P.forEach((p, i) => {
+      const ok = !!S.ok[i], o = ouvert(i);
+      if (ok) s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8.5" fill="' + OR + '"/><path d="M' + (p[0] - 4) + ' ' + p[1] + 'l3 3.5l5.5-7" stroke="#14213D" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      else if (o) s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8" fill="' + OR + '"><animate attributeName="r" values="6;11;6" dur="1.4s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="1;.35;1" dur="1.4s" repeatCount="indefinite"/></circle>';
+      else s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="none" stroke="#B9C2D8" stroke-opacity=".6" stroke-width="2"/>';
+      s += '<text x="' + p[0] + '" y="' + (p[1] + 24) + '" text-anchor="middle" font-size="11" fill="#F4ECD8" fill-opacity="' + (o ? 1 : .5) + '" font-family="Karla, sans-serif">' + (CONFIG.premier[2] + i) + '</text>';
+    });
+    if (last >= 0) s += '<g transform="translate(' + (P[last][0] - 10) + ' ' + (P[last][1] - 34) + ')">' + AVION_PETIT + '</g>';
+    const e = h('div'); e.innerHTML = s + '</svg>'; return e;
+  }
+
+  // le passeport : un tampon de plus à chaque dossier résolu
+  function passeport() {
+    const d = h('div', 'passeport'); d.append(h('h2', null, 'Passeport de l’inspectrice'));
+    const g = h('div', 'timbres'), rot = [-8, 5, -3, 9, -6, 4, -10], col = ['#C8202F', '#2A5CA8'];
+    CONFIG.jours.forEach((_, i) => {
+      const ok = !!S.ok[i], c = col[i % 2], e = h('div');
+      e.innerHTML = ok
+        ? '<svg viewBox="0 0 80 80" style="transform:rotate(' + rot[i % 7] + 'deg)"><circle cx="40" cy="40" r="35" fill="none" stroke="' + c + '" stroke-width="3"/><circle cx="40" cy="40" r="29" fill="none" stroke="' + c + '" stroke-width="1"/><text x="40" y="30" text-anchor="middle" font-size="9" fill="' + c + '" font-family="Special Elite, monospace">LONDON</text><text x="40" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="' + c + '" font-family="Special Elite, monospace">' + (CONFIG.premier[2] + i) + ' DEC</text><text x="40" y="62" text-anchor="middle" font-size="11" fill="' + c + '">✓</text></svg>'
+        : '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" fill="none" stroke="#B8AE92" stroke-width="2" stroke-dasharray="4 5"/><text x="40" y="47" text-anchor="middle" font-size="18" fill="#B8AE92">?</text></svg>';
+      g.append(e);
+    });
+    d.append(g); return d;
+  }
+
   // ---------- Accueil ----------
   function ecranAccueil() {
     entete();
@@ -249,14 +373,19 @@
       const encore = h('button', 'ghost', 'Revoir le feu d’artifice ♥'); encore.type = 'button'; encore.onclick = fete; f.append(encore);
       app.append(f);
     }
+    app.append(carteInspectrice(nbOk), carteLondres());
+    S.vus = S.vus || {};
     let prochain = -1;
     CONFIG.jours.forEach((j, i) => {
-      const ok = !!S.ok[i], o = ouvert(i);
+      const ok = !!S.ok[i], o = ouvert(i), neuf = o && !ok && !S.vus[i] && !ignorerDates;
+      if (o && !ignorerDates) S.vus[i] = 1;
       if (!o && prochain < 0) prochain = i;
       const b = h('button', 'jour' + (o ? '' : ' ferme') + (ok ? ' ok' : '')); b.type = 'button'; b.disabled = !o;
       const g = h('span'), n = h('span', 'n', 'DOSSIER N°' + (i + 1)), t = h('span', 't', o ? jourFr(ouverture(i)) : 'S’ouvre le ' + jourFr(ouverture(i)) + ' à ' + heureFr(ouverture(i)));
       g.append(n, t);
-      b.append(g, h('span', 'etat', ok ? 'RÉSOLU ✓' : o ? 'À RÉSOUDRE' : '🔒'));
+      const et = h('span', 'etat');
+      if (ok) et.append('RÉSOLU ✓'); else if (!o) et.append('🔒'); else { if (neuf) et.append(h('span', 'cadenas', '🔓 ')); et.append('À RÉSOUDRE'); }
+      b.append(g, et);
       b.onclick = () => { vue = i; render(); };
       app.append(b);
     });
@@ -265,6 +394,8 @@
       const tick = () => { const r = ouverture(prochain) - Date.now(); if (r <= 0) { render(); return; } c.textContent = 'Prochain indice dans ' + fmt(r); };
       iv = setInterval(tick, 1000); tick();
     }
+    app.append(passeport());
+    ecrire();
   }
 
   // ---------- Mot mystère (façon mots fléchés) ----------
@@ -300,9 +431,12 @@
     const retour = h('button', 'ghost', '← Retour au dossier'); retour.type = 'button';
     retour.onclick = () => { vue = null; render(); };
     app.append(retour, h('p', 'note mono', 'DOSSIER N°' + (i + 1) + ' · ' + jourFr(ouverture(i))));
-    if (ok) app.append(h('p', 'tampon', 'RÉSOLU'));
-    const e = h('div', 'papier mono');
+    if (DECORS[i]) { const d = h('div', 'decor'); d.innerHTML = DECORS[i]; app.append(d); }
+    const neufOk = ok && fraichementResolu === i; fraichementResolu = -1;
+    if (ok) { app.append(h('p', 'tampon' + (neufOk ? ' frappe' : ''), 'RÉSOLU')); if (neufOk) setTimeout(sonTampon, 300); }
+    const e = h('div', 'papier mono' + (neufOk ? ' tremble' : ''));
     j.enigme.forEach((l) => e.append(h('p', null, l)));
+    if (ILLUS[i]) { const m = h('div', 'illus'); m.innerHTML = ILLUS[i]; e.append(m); }
     if (j.visuel) e.append(h('p', 'visuel', j.visuel));
     if (j.vers) { const v = h('div', 'poeme'); v.style.margin = '.6rem 0 .9rem'; j.vers.forEach((l) => v.append(h('p', null, l))); e.append(v); }
     (j.apresVers || []).forEach((l) => e.append(h('p', null, l)));
@@ -324,7 +458,7 @@
     const row = h('div', 'row'), inp = h('input'), b = h('button', null, 'Valider'), err = h('p', 'erreur');
     inp.placeholder = 'Ta réponse'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Ta réponse'); b.type = 'button';
     const go = () => {
-      if (j.reponses.map(norm).includes(norm(inp.value))) { S.ok[i] = 1; ecrire(); render(); return; }
+      if (j.reponses.map(norm).includes(norm(inp.value))) { S.ok[i] = 1; fraichementResolu = i; ecrire(); render(); return; }
       err.textContent = CONFIG.ratees[nbRatees++ % CONFIG.ratees.length];
     };
     b.onclick = go; inp.onkeydown = (ev) => { if (ev.key === 'Enter') go(); };
@@ -369,6 +503,7 @@
   // ---------- La fête : feu d’artifice, fleurs et cœurs ----------
   function fete() {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sonFete();
     const cv = h('canvas', 'fete'); document.body.append(cv);
     const g = cv.getContext('2d'); let W = 0, H = 0;
     const fit = () => { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }; fit();
@@ -377,7 +512,7 @@
     const boum = (x, y, c) => { const n = 80, forme = Math.random() < .5; for (let k = 0; k < n; k++) { const a = Math.PI * 2 * k / n, v = (forme ? 3.4 : 1.5 + Math.random() * 3.2); ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vie: 1, c }); } };
     const boucle = () => {
       g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(0, 0, W, H);
-      g.globalCompositeOperation = 'lighter';
+      g.globalCompositeOperation = 'source-over';
       if (Date.now() - t0 < DUR && Math.random() < .05) fus.push({ x: W * (.12 + Math.random() * .76), y: H, vy: -(H * .012), cible: H * (.12 + Math.random() * .32), c: couls[Math.floor(Math.random() * couls.length)] });
       for (let k = fus.length - 1; k >= 0; k--) { const f = fus[k]; f.y += f.vy; g.globalAlpha = 1; g.fillStyle = f.c; g.fillRect(f.x, f.y, 2, 8); if (f.y <= f.cible) { boum(f.x, f.y, f.c); fus.splice(k, 1); } }
       for (let k = ps.length - 1; k >= 0; k--) { const p = ps[k]; p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .985; p.vie -= .011; if (p.vie <= 0) { ps.splice(k, 1); continue; } g.globalAlpha = p.vie; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, 2.2, 0, 6.3); g.fill(); }
@@ -398,7 +533,8 @@
   let feteFaite = false;
 
   function render() {
-    clearInterval(iv); app.replaceChildren();
+    clearInterval(iv); app.replaceChildren(); theme();
+    if (document.body.classList) document.body.classList.toggle('jourvue', vue !== null && !liste);
     if (liste) ecranListe(); else if (!ignorerDates && Date.now() < ouverture(0).getTime()) ecranVerrouille(); else if (!S.lance) ecranAccueil(); else if (vue !== null) ecranJour(vue); else ecranDossier();
     window.scrollTo(0, 0);
     if (!liste && !feteFaite && tousOk() && S.lance && ouvert(NB - 1)) { feteFaite = true; fete(); }
@@ -410,6 +546,10 @@
   if (hash === 'test') ignorerDates = true;
   if (hash === 'liste') liste = true;
   if (hash === 'fin') { S.lance = 1; CONFIG.jours.forEach((_, i) => { S.ok[i] = 1; }); ignorerDates = true; }
+  const bs = h('button', 'son', S.muet ? '🔇' : '🔊'); bs.type = 'button'; bs.setAttribute('aria-label', 'Son');
+  bs.onclick = () => { S.muet = !S.muet; bs.textContent = S.muet ? '🔇' : '🔊'; ecrire(); if (!S.muet) { const a = audio(); if (a) note(a, 988, a.currentTime, .4, .12); } };
+  document.body.append(bs);
+  if (document.addEventListener) document.addEventListener('pointerdown', audio, { once: true });
   render();
 </script>
 </body>
